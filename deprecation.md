@@ -45,10 +45,10 @@ subcollection: AnalyticsEngine
 
 Review the following details about the {{site.data.keyword.iae_full_notm}} deprecation:
 
-* The service will be removed from the {{site.data.keyword.cloud_notm}} catalog on `DD Month YYYY`, and no new instances can be created after that date. Your existing instances created before this date will continue to run until `DD Month YYYY`.
-* This deprecation means that support including updates, bug fixes, and technical support for the product is no longer available effective `DD Month YYYY`.
-* Any remaining instances will be permanently disabled and deleted as of `DD Month YYYY`, including any user data.
-* No support cases can be opened after `DD Month YYYY`.
+* The service will be removed from the {{site.data.keyword.cloud_notm}} catalog on May 8, 2026, and no new instances can be created after that date. Your existing instances created before this date will continue to run until April 8, 2027.
+* This deprecation means that support including updates, bug fixes, and technical support for the product is no longer available effective April 8, 2027.
+* Any remaining instances will be permanently disabled and deleted as of April 8, 2027, including any user data.
+* No support cases can be opened after April 8, 2027.
 * An equivalent product is available for you to start migrating to today. For more information, see [Migrating to _equivalent-offering_](#migrate-xx).
 
 
@@ -61,9 +61,9 @@ Review the following details about the {{site.data.keyword.iae_full_notm}} depre
 
 
 
-Current users can continue using existing instances of {{site.data.keyword.iae_full_notm}} even though {{site.data.keyword.iae_full_notm}} is deprecated. However, it is not recommended as {{site.data.keyword.IBM}} will no longer be providing support, including bug fixes or security updates. You can discontinue use and migrate to watsonx.data Spark engine starting today. As of `XX Month YYYY`, all running instances will be deleted, including any user data.
+Current users can continue using existing instances of {{site.data.keyword.iae_full_notm}} even though {{site.data.keyword.iae_full_notm}} is deprecated. However, it is not recommended as {{site.data.keyword.IBM}} will no longer be providing support, including bug fixes or security updates. You can discontinue use and migrate to watsonx.data Spark engine starting today. As of April 8, 2027, all running instances will be deleted, including any user data.
 
-If you have any further questions about this deprecation, you can contact {{site.data.keyword.cloud_notm}} Support until the end of support date on `DD Month YYYY`.
+If you have any further questions about this deprecation, you can contact {{site.data.keyword.cloud_notm}} Support until the end of support date on April 8, 2027.
 {: note}
 
 ### Migrating to watsonx.data Spark engine
@@ -76,13 +76,12 @@ The watsonx.data Spark engine is now available that offers equivalent functional
 ### Deleting {{site.data.keyword.iae_full_notm}} instances and data
 {: #service-delete}
 
-Existing instances of {{site.data.keyword.iae_full_notm}} can continue to be used until `DD Month YYYY`. You can start deleting your service instances and the associated data by using the following steps when you're ready. Following this process ensures that all instances and user information stored in the service is permanently deleted.
+Existing instances of {{site.data.keyword.iae_full_notm}} can continue to be used until April 8, 2027. You can start deleting your service instances and the associated data by using the following steps when you're ready. Following this process ensures that all instances and user information stored in the service is permanently deleted.
 
-If you don't manually delete your instances and data before `DD Month YYYY`, it will be done for you on this date.
+If you don't manually delete your instances and data before May 8, 2026, it will be done for you on this date.
 {: note}
 
 1. 
 1. 
 
 For more details about data deletion policies, see [Securing your data](/docs/xxx).
-
