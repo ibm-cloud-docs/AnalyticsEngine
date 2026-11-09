@@ -1,42 +1,42 @@
-# Data Migration & Validation
+# Data migration and validation
 
 ## Overview
 
-Data migration is a critical phase when transitioning from IBM Analytics Engine to watsonx.data Spark Engine. While both platforms support similar data formats and storage systems, watsonx.data introduces enhanced capabilities through its lakehouse architecture, including catalog-based metadata management, support for modern table formats (Iceberg, Hudi, Delta Lake), and improved data governance.
+Data migration is a critical phase when transitioning from IBM Analytics Engine to watsonx.data Spark engine. While both platforms support similar data formats and storage systems, watsonx.data introduces enhanced capabilities through its lakehouse architecture, including catalog-based metadata management, support for modern table formats (Iceberg, Hudi, and Delta Lake), and improved data governance.
 
-**Key Migration Principles:**
-- Data remains in place - no physical data movement required for most scenarios
-- Metadata migration is the primary focus
-- Catalog-based access provides enhanced governance
-- Validation ensures data integrity and performance
-- Incremental migration reduces risk
+**Key migration principles:**
+- Data remains in place—no physical data movement is required for most scenarios.
+- Metadata migration is the primary focus.
+- Catalog-based access provides enhanced governance.
+- Validation ensures data integrity and performance.
+- Incremental migration reduces risk.
 
-**Documentation References:**
-- [IBM Analytics Engine Data Sources](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-config-cluster-cos)
-- [watsonx.data Storage Management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt)
+**Documentation references:**
+- [IBM Analytics Engine data sources](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-config-cluster-cos)
+- [watsonx.data storage management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt)
 - [watsonx.data Catalog API](https://cloud.ibm.com/apidocs/watsonxdata#list-catalogs)
 
-## Data Sources and Formats
+## Data sources and formats
 
-### Supported Data Sources
+### Supported data sources
 
 Both IBM Analytics Engine and watsonx.data support the same underlying data sources, but watsonx.data provides enhanced access patterns through its catalog layer:
 
-| Data Source | IBM Analytics Engine Access | watsonx.data Access | Migration Impact | Documentation |
-|-------------|------------|------------|------------------|---------------|
-| **IBM Cloud Object Storage** | Direct S3A | Direct S3A + Catalog | Low - Add catalog registration | [IBM Analytics Engine COS Config](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-cos-concepts) |
-| **Amazon S3** | Direct S3A | Direct S3A + Catalog | Low - Add catalog registration | [watsonx.data Storage](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt) |
-| **Azure Blob Storage** | Direct WASB | Direct WASB + Catalog | Low - Add catalog registration | [watsonx.data Azure Storage](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt) |
+| Data source | IBM Analytics Engine access | watsonx.data access | Migration impact | Documentation |
+|---|---|---|---|---|
+| **IBM Cloud Object Storage** | Direct S3A | Direct S3A + Catalog | Low - Add catalog registration | [IBM Analytics Engine COS configuration](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-cos-concepts) |
+| **Amazon S3** | Direct S3A | Direct S3A + Catalog | Low - Add catalog registration | [watsonx.data storage](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt) |
+| **Azure Blob Storage** | Direct WASB | Direct WASB + Catalog | Low - Add catalog registration | [watsonx.data Azure storage](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt) |
 | **HDFS** | Direct HDFS | Direct HDFS + Catalog | Medium - Consider migration to object storage | [Spark HDFS](https://spark.apache.org/docs/latest/hadoop-provided.html) |
-| **JDBC Databases** | Direct JDBC | Direct JDBC + Catalog | Low - Connection strings unchanged | [Spark JDBC](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html) |
+| **JDBC databases** | Direct JDBC | Direct JDBC + Catalog | Low - Connection strings unchanged | [Spark JDBC](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html) |
 | **Kafka** | Direct Kafka | Direct Kafka | None - Streaming sources unchanged | [Spark Streaming](https://spark.apache.org/docs/latest/structured-streaming-kafka-integration.html) |
 
-### File Format Compatibility
+### File format compatibility
 
 All standard Spark file formats are fully compatible between platforms:
 
-| Format | IBM Analytics Engine Support | watsonx.data Support | Recommended Approach | Performance Notes |
-|--------|-------------|-------------|----------------------|-------------------|
+| Format | IBM Analytics Engine support | watsonx.data support | Recommended approach | Performance notes |
+|---|---|---|---|---|
 | **Parquet** | ✓ | ✓ | Direct migration, catalog registration recommended | Best for analytical queries |
 | **ORC** | ✓ | ✓ | Direct migration, catalog registration recommended | Optimized for Hive compatibility |
 | **CSV** | ✓ | ✓ | Consider converting to Parquet for better performance | Slower, no schema enforcement |
@@ -44,65 +44,65 @@ All standard Spark file formats are fully compatible between platforms:
 | **Avro** | ✓ | ✓ | Direct migration, catalog registration recommended | Good for schema evolution |
 | **Text** | ✓ | ✓ | Direct migration | Simple unstructured data |
 
-**Format Documentation:**
-- [Spark Data Sources](https://spark.apache.org/docs/latest/sql-data-sources.html)
-- [Parquet Format](https://parquet.apache.org/docs/)
-- [ORC Format](https://orc.apache.org/docs/)
+**Format documentation:**
+- [Spark data sources](https://spark.apache.org/docs/latest/sql-data-sources.html)
+- [Parquet format](https://parquet.apache.org/docs/)
+- [ORC format](https://orc.apache.org/docs/)
 
-### Modern Table Formats (watsonx.data Enhanced)
+### Modern table formats (watsonx.data enhanced)
 
 watsonx.data provides native support for modern lakehouse table formats with advanced capabilities:
 
-| Format | IBM Analytics Engine Support | watsonx.data Support | Key Benefits | Use Cases |
-|--------|-------------|-------------|--------------|-----------|
-| **Apache Iceberg** | Limited | ✓ Native | ACID transactions, time travel, schema evolution | Critical datasets, frequent updates |
+| Format | IBM Analytics Engine support | watsonx.data support | Key benefits | Use cases |
+|---|---|---|---|---|
+| **Apache Iceberg** | Limited | ✓ Native | ACID transactions, time travel, and schema evolution | Critical datasets, frequent updates |
 | **Apache Hudi** | Limited | ✓ Native | Incremental processing, record-level updates | CDC pipelines, streaming ingestion |
-| **Delta Lake** | Limited | ✓ Native | ACID transactions, time travel, unified batch/streaming | General-purpose lakehouse tables |
+| **Delta Lake** | Limited | ✓ Native | ACID transactions, time travel, and unified batch/streaming | General-purpose lakehouse tables |
 
-**Migration Recommendation:** Consider migrating critical datasets to Iceberg format for enhanced capabilities.
+**Migration recommendation:** Consider migrating critical datasets to Iceberg format for enhanced capabilities.
 
-**Format Documentation:**
+**Format documentation:**
 - [Apache Iceberg](https://iceberg.apache.org/docs/latest/)
 - [Apache Hudi](https://hudi.apache.org/docs/overview)
 - [Delta Lake](https://docs.delta.io/latest/index.html)
 
-### Data Access Pattern Comparison
+### Data access pattern comparison
 
-| Access Pattern | IBM Analytics Engine | watsonx.data | Benefits | When to Use |
-|----------------|-----|-----|----------|-------------|
-| **Direct File Access** | Primary method | Supported | Simple, no metadata overhead | Ad-hoc analysis, temporary data |
-| **Catalog-Based Access** | Not available | Recommended | Centralized metadata, governance, optimization | Production workloads, shared datasets |
-| **Hive Metastore** | Supported | Supported | Compatible with existing tools | Legacy compatibility |
-| **Iceberg Tables** | Limited | Native | ACID, time travel, schema evolution | Critical production data |
+| Access pattern | IBM Analytics Engine | watsonx.data | Benefits | When to use |
+|---|---|---|---|---|
+| **Direct file access** | Primary method | Supported | Simple, no metadata overhead | Ad-hoc analysis, temporary data |
+| **Catalog-based access** | Not available | Recommended | Centralized metadata, governance, and optimization | Production workloads, shared datasets |
+| **Hive metastore** | Supported | Supported | Compatible with existing tools | Legacy compatibility |
+| **Iceberg tables** | Limited | Native | ACID, time travel, and schema evolution | Critical production data |
 
-**Key Difference:** watsonx.data's catalog-based approach provides centralized metadata management, schema evolution, data lineage tracking, and fine-grained access control that IBM Analytics Engine's direct file access cannot offer.
+**Key difference:** watsonx.data's catalog-based approach provides centralized metadata management, schema evolution, data lineage tracking, and fine-grained access control that IBM Analytics Engine's direct file access cannot offer.
 
-**Access Pattern Documentation:**
-- [watsonx.data Catalog Management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-catalog_overview)
-- [Spark SQL Guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)
+**Access pattern documentation:**
+- [watsonx.data catalog management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-catalog_overview)
+- [Spark SQL guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)
 
-## Migration Strategies
+## Migration strategies
 
-### Strategy Comparison
+### Strategy comparison
 
-| Strategy | Best For | Data Movement | Downtime | Risk Level | Complexity |
-|----------|----------|---------------|----------|------------|------------|
-| **In-Place Migration** | Data in object storage | None | Minimal | Low | Low |
-| **Copy and Migrate** | Format conversion needed | Full copy | Medium | Medium | Medium |
-| **Incremental Migration** | Large datasets with continuous updates | Batch-based | Minimal | Low | Medium |
-| **Parallel Read/Dual Write** | Risk-averse migrations | Duplicate writes | None | Very Low | High |
-| **Iceberg Migration** | Critical datasets | Full copy | Medium | Medium | High |
-| **Phased Migration** | Large-scale migrations | Varies | Minimal | Low | Medium |
+| Strategy | Best for | Data movement | Downtime | Risk level | Complexity |
+|---|---|---|---|---|---|
+| **In-place migration** | Data in object storage | None | Minimal | Low | Low |
+| **Copy and migrate** | Format conversion needed | Full copy | Medium | Medium | Medium |
+| **Incremental migration** | Large datasets with continuous updates | Batch-based | Minimal | Low | Medium |
+| **Parallel read and dual write** | Risk-averse migrations | Duplicate writes | None | Very Low | High |
+| **Iceberg migration** | Critical datasets | Full copy | Medium | Medium | High |
+| **Phased migration** | Large-scale migrations | Varies | Minimal | Low | Medium |
 
-### Strategy 1: In-Place Migration (Recommended)
+### Strategy 1: In-place migration (recommended)
 
-**Best for:** Existing data in object storage (COS, S3, Azure Blob)
+**Best for:** Existing data in object storage (IBM Cloud Object Storage, Amazon S3, and Azure Blob Storage).
 
-**Process Overview:**
-1. Data remains in current location
-2. Register existing data locations in watsonx.data catalog
-3. Update applications to use catalog references
-4. Validate data accessibility and performance
+**Process overview:**
+1. Data remains in current location.
+2. Register existing data locations in watsonx.data catalog.
+3. Update applications to use catalog references.
+4. Validate data accessibility and performance.
 
 **Advantages:**
 - No data movement required
@@ -111,27 +111,27 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - Cost-effective
 - Fastest migration path
 
-**Key Steps:**
-- Register storage buckets in watsonx.data
-- Create catalog and schema structure
-- Register tables pointing to existing data locations
-- Update application connection strings
-- Validate data access and query performance
+**Key steps:**
+- Register storage buckets in watsonx.data.
+- Create catalog and schema structure.
+- Register tables pointing to existing data locations.
+- Update application connection strings.
+- Validate data access and query performance.
 
 **Documentation:**
-- [watsonx.data Storage Registration](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_bucket)
-- [watsonx.data Catalog Creation](https://cloud.ibm.com/apidocs/watsonxdata#create-catalog)
+- [watsonx.data storage registration](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_bucket)
+- [watsonx.data catalog creation](https://cloud.ibm.com/apidocs/watsonxdata#create-catalog)
 
-### Strategy 2: Copy and Migrate
+### Strategy 2: Copy and migrate
 
-**Best for:** Data format conversion, HDFS to object storage migration, data optimization
+**Best for:** Data format conversion, HDFS to object storage migration, and data optimization.
 
-**Process Overview:**
-1. Copy data to new location
-2. Optionally convert to modern format (Iceberg, Parquet)
-3. Register in watsonx.data catalog
-4. Validate and switch applications
-5. Keep original data as fallback
+**Process overview:**
+1. Copy data to new location.
+2. Optionally, convert to modern format (Iceberg or Parquet).
+3. Register in watsonx.data catalog.
+4. Validate and switch applications.
+5. Keep original data as fallback.
 
 **Advantages:**
 - Opportunity to optimize data layout
@@ -146,43 +146,18 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - Validation of data integrity required
 
 **Documentation:**
-- [Spark Data Sources](https://spark.apache.org/docs/latest/sql-data-sources.html)
-- [Data Migration Best Practices](https://spark.apache.org/docs/latest/sql-migration-guide.html)
+- [Spark data sources](https://spark.apache.org/docs/latest/sql-data-sources.html)
+- [Data migration best practices](https://spark.apache.org/docs/latest/sql-migration-guide.html)
 
-### Strategy 3: Iceberg Migration (Advanced)
+### Strategy 3: Incremental migration
 
-**Best for:** Critical datasets requiring ACID transactions, time travel, schema evolution
+**Best for:** Large datasets with continuous updates, minimizing migration window.
 
-**Process Overview:**
-1. Convert existing data to Iceberg format
-2. Register Iceberg tables in watsonx.data catalog
-3. Enable advanced features (time travel, snapshots)
-4. Update applications to leverage Iceberg capabilities
-
-**Advantages:**
-- ACID transaction support
-- Time travel and versioning
-- Schema evolution without rewrites
-- Better performance for updates/deletes
-- Snapshot isolation
-
-**Considerations:**
-- Requires data conversion
-- Learning curve for Iceberg features
-- Initial migration takes longer
-- Best for datasets with frequent updates
-
-**Documentation:**
-- [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
-### Strategy 3: Incremental Migration
-
-**Best for:** Large datasets with continuous updates, minimizing migration window
-
-**Process Overview:**
-1. Migrate data in batches or time-based increments
-2. Continue normal operations during migration
-3. Sync incremental changes periodically
-4. Final cutover with minimal downtime
+**Process overview:**
+1. Migrate data in batches or time-based increments.
+2. Continue normal operations during migration.
+3. Sync incremental changes periodically.
+4. Final cutover with minimal downtime.
 
 **Advantages:**
 - Minimal impact on ongoing operations
@@ -192,37 +167,37 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - Can pause and resume migration as needed
 
 **Considerations:**
-- Requires tracking of migrated vs. pending data
+- Requires tracking of migrated vs pending data
 - More complex coordination and orchestration
 - Need to handle data changes during migration
 - Longer overall migration timeline
 
-**Typical Approach:**
-- Migrate historical data first (older partitions)
-- Continue migrating recent data in batches
-- Sync final incremental changes before cutover
-- Switch applications to watsonx.data after final sync
+**Typical approach:**
+- Migrate historical data first (older partitions).
+- Continue migrating recent data in batches.
+- Sync final incremental changes before cutover.
+- Switch applications to watsonx.data after final sync.
 
-**Use Cases:**
+**Use cases:**
 - Multi-terabyte datasets
 - Continuously updated tables
 - Time-series data with natural partitions
 - Scenarios requiring zero downtime
 
 **Documentation:**
-- [Spark Incremental Processing](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html)
-- [Data Pipeline Best Practices](https://spark.apache.org/docs/latest/sql-data-sources.html)
+- [Spark incremental processing](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html)
+- [Data pipeline best practices](https://spark.apache.org/docs/latest/sql-data-sources.html)
 
-### Strategy 4: Parallel Read/Dual Write
+### Strategy 4: Parallel read and dual write
 
-**Best for:** Risk-averse migrations, validation-heavy scenarios, gradual transition
+**Best for:** Risk-averse migrations, validation-heavy scenarios, and gradual transition.
 
-**Process Overview:**
-1. Configure applications to write to both IBM Analytics Engine and watsonx.data
-2. Read from IBM Analytics Engine (primary) while validating watsonx.data (secondary)
-3. Compare results between both platforms
-4. Switch read operations to watsonx.data after validation
-5. Stop writing to IBM Analytics Engine after confidence is established
+**Process overview:**
+1. Configure applications to write to both IBM Analytics Engine and watsonx.data.
+2. Read from IBM Analytics Engine (primary) while validating watsonx.data (secondary).
+3. Compare results between both platforms.
+4. Switch read operations to watsonx.data after validation.
+5. Stop writing to IBM Analytics Engine after confidence is established.
 
 **Advantages:**
 - Zero downtime migration
@@ -238,40 +213,40 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - Need to handle write failures gracefully
 - More complex application logic
 
-**Implementation Phases:**
+**Implementation phases:**
 
-| Phase | IBM Analytics Engine Role | watsonx.data Role | Duration | Validation |
-|-------|----------|----------|----------|------------|
-| **Phase 1** | Primary read/write | Secondary write only | 1-2 weeks | Data consistency checks |
-| **Phase 2** | Primary write, secondary read | Primary write, primary read | 1-2 weeks | Performance comparison |
-| **Phase 3** | Secondary write only | Primary read/write | 1 week | Final validation |
-| **Phase 4** | Decommissioned | Primary read/write | Ongoing | Monitoring |
+| Phase | IBM Analytics Engine role | watsonx.data role | Duration | Validation |
+|---|---|---|---|---|
+| **Phase 1** | Primary read and write | Secondary write only | 1–2 weeks | Data consistency checks |
+| **Phase 2** | Primary write, secondary read | Primary write, primary read | 1–2 weeks | Performance comparison |
+| **Phase 3** | Secondary write only | Primary read and write | 1 week | Final validation |
+| **Phase 4** | Decommissioned | Primary read and write | Ongoing | Monitoring |
 
-**Use Cases:**
+**Use cases:**
 - Mission-critical applications
 - Compliance-heavy environments
 - Complex data pipelines requiring extensive validation
 - Organizations with low risk tolerance
 
 **Documentation:**
-- [Multi-Datacenter Patterns](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html)
-- [Data Consistency Patterns](https://spark.apache.org/docs/latest/sql-data-sources.html)
+- [Multi-datacenter patterns](https://spark.apache.org/docs/latest/structured-streaming-programming-guide.html)
+- [Data consistency patterns](https://spark.apache.org/docs/latest/sql-data-sources.html)
 
-### Strategy 5: Iceberg Migration (Advanced)
+### Strategy 5: Iceberg migration (advanced)
 
-**Best for:** Critical datasets requiring ACID transactions, time travel, schema evolution
+**Best for:** Critical datasets requiring ACID transactions, time travel, and schema evolution.
 
-**Process Overview:**
-1. Convert existing data to Iceberg format
-2. Register Iceberg tables in watsonx.data catalog
-3. Enable advanced features (time travel, snapshots)
-4. Update applications to leverage Iceberg capabilities
+**Process overview:**
+1. Convert existing data to Iceberg format.
+2. Register Iceberg tables in watsonx.data catalog.
+3. Enable advanced features (time travel and snapshots).
+4. Update applications to leverage Iceberg capabilities.
 
 **Advantages:**
 - ACID transaction support
 - Time travel and versioning
 - Schema evolution without rewrites
-- Better performance for updates/deletes
+- Better performance for updates and deletes
 - Snapshot isolation
 
 **Considerations:**
@@ -281,243 +256,243 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - Best for datasets with frequent updates
 
 **Documentation:**
-- [Apache Iceberg Documentation](https://iceberg.apache.org/docs/latest/)
-- [watsonx.data Iceberg Support](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-iceberg_overview)
+- [Apache Iceberg documentation](https://iceberg.apache.org/docs/latest/)
+- [watsonx.data Iceberg support](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-iceberg_overview)
 
-### Strategy 6: Phased Migration
+### Strategy 6: Phased migration
 
-**Best for:** Large-scale migrations with multiple datasets, risk-averse organizations
+**Best for:** Large-scale migrations with multiple datasets and risk-averse organizations.
 
-**Migration Phases:**
+**Migration phases:**
 
-| Phase | Timeline | Focus | Validation Level | Rollback Capability |
-|-------|----------|-------|------------------|---------------------|
-| **Phase 1: Pilot** | Week 1-2 | 2-3 non-critical datasets | Comprehensive | Full |
-| **Phase 2: Critical** | Week 3-4 | High-priority production data | Extensive | Full |
-| **Phase 3: Remaining** | Week 5-6 | All other datasets | Standard | Partial |
-| **Phase 4: Optimization** | Week 7-8 | Performance tuning, cleanup | Ongoing | N/A |
+| Phase | Timeline | Focus | Validation level | Rollback capability |
+|---|---|---|---|---|
+| **Phase 1: Pilot** | Weeks 1–2 | 2–3 non-critical datasets | Comprehensive | Full |
+| **Phase 2: Critical** | Weeks 3–4 | High-priority production data | Extensive | Full |
+| **Phase 3: Remaining** | Weeks 5–6 | All other datasets | Standard | Partial |
+| **Phase 4: Optimization** | Weeks 7–8 | Performance tuning, cleanup | Ongoing | N/A |
 
-**Phase 1 Objectives:**
+**Phase 1 objectives:**
 - Test migration process
 - Validate performance
 - Identify issues
 - Refine procedures
 
-**Phase 2 Objectives:**
+**Phase 2 objectives:**
 - Migrate critical workloads
 - Implement comprehensive validation
 - Monitor performance closely
 - Maintain IBM Analytics Engine as fallback
 
-**Phase 3 Objectives:**
+**Phase 3 objectives:**
 - Complete remaining migrations
 - Consolidate catalog structure
 - Optimize performance
 - Prepare for IBM Analytics Engine decommission
 
-**Phase 4 Objectives:**
+**Phase 4 objectives:**
 - Performance tuning
 - Cost optimization
 - Documentation updates
 - Team training and knowledge transfer
 
-## Validation Techniques
+## Validation techniques
 
-### Validation Approach Comparison
+### Validation approach comparison
 
-| Validation Type | Purpose | When to Use | Effort Level | Confidence Level |
-|-----------------|---------|-------------|--------------|------------------|
-| **Row Count** | Basic integrity check | All migrations | Low | Medium |
-| **Schema Validation** | Structure verification | All migrations | Low | High |
-| **Checksum Validation** | Data integrity | Critical datasets | Medium | Very High |
-| **Sample Comparison** | Content verification | Large datasets | Medium | High |
-| **Performance Testing** | Query optimization | All migrations | High | High |
+| Validation type | Purpose | When to use | Effort level | Confidence level |
+|---|---|---|---|---|
+| **Row count** | Basic integrity check | All migrations | Low | Medium |
+| **Schema validation** | Structure verification | All migrations | Low | High |
+| **Checksum validation** | Data integrity | Critical datasets | Medium | Very High |
+| **Sample comparison** | Content verification | Large datasets | Medium | High |
+| **Performance testing** | Query optimization | All migrations | High | High |
 
-### Data Integrity Validation Methods
+### Data integrity validation methods
 
-**1. Row Count Validation**
-- Compare total row counts between source and target
-- Simplest validation method
-- Quick to execute
-- Catches major data loss issues
+**1. Row count validation**
+- Compare total row counts between source and target.
+- Simplest validation method.
+- Quick to execute.
+- Catches major data loss issues.
 
-**2. Schema Validation**
-- Verify column names, types, and order match
-- Ensures structural compatibility
-- Prevents application errors
-- Critical for downstream consumers
+**2. Schema validation**
+- Verify column names, types, and order match.
+- Ensures structural compatibility.
+- Prevents application errors.
+- Critical for downstream consumers.
 
-**3. Data Checksum Validation**
-- Calculate checksums for data integrity
-- Detects data corruption
-- Most thorough validation method
-- Computationally intensive
+**3. Data checksum validation**
+- Calculate checksums for data integrity.
+- Detects data corruption.
+- Most thorough validation method.
+- Computationally intensive.
 
-**4. Sample Data Comparison**
-- Compare representative data samples
-- Balances thoroughness with performance
-- Good for large datasets
-- Can identify subtle data issues
+**4. Sample data comparison**
+- Compare representative data samples.
+- Balances thoroughness with performance.
+- Good for large datasets.
+- Can identify subtle data issues.
 
-**Validation Documentation:**
-- [Spark SQL Functions](https://spark.apache.org/docs/latest/api/sql/index.html)
-- [Data Quality Best Practices](https://spark.apache.org/docs/latest/sql-data-sources.html)
+**Validation documentation:**
+- [Spark SQL functions](https://spark.apache.org/docs/latest/api/sql/index.html)
+- [Data quality best practices](https://spark.apache.org/docs/latest/sql-data-sources.html)
 
-### Performance Validation
+### Performance validation
 
-**Key Performance Metrics:**
+**Key performance metrics:**
 
-| Metric | IBM Analytics Engine Baseline | watsonx.data Target | Acceptable Range | Action if Outside Range |
-|--------|--------------|------------|------------------|-------------------------|
-| **Full Table Scan** | 1.0x | 0.9x - 1.1x | ±10% | Investigate partitioning |
-| **Partitioned Query** | 1.0x | 0.8x - 1.0x | -20% to 0% | Optimize catalog statistics |
-| **Aggregations** | 1.0x | 0.9x - 1.1x | ±10% | Review query plans |
-| **Joins** | 1.0x | 0.9x - 1.2x | -10% to +20% | Check data distribution |
-| **Catalog Queries** | N/A | 0.7x - 0.9x | N/A | Expected improvement |
+| Metric | IBM Analytics Engine baseline | watsonx.data target | Acceptable range | Action if outside range |
+|---|---|---|---|---|
+| **Full table scan** | 1.0x | 0.9x–1.1x | ±10% | Investigate partitioning |
+| **Partitioned query** | 1.0x | 0.8x–1.0x | -20% to 0% | Optimize catalog statistics |
+| **Aggregations** | 1.0x | 0.9x–1.1x | ±10% | Review query plans |
+| **Joins** | 1.0x | 0.9x–1.2x | -10% to +20% | Check data distribution |
+| **Catalog queries** | N/A | 0.7x–0.9x | N/A | Expected improvement |
 
-**Performance Testing Approach:**
-1. Identify representative queries
-2. Run baseline tests on IBM Analytics Engine
-3. Run comparison tests on watsonx.data
-4. Compare execution times
-5. Analyze query plans
-6. Optimize as needed
+**Performance testing approach:**
+1. Identify representative queries.
+2. Run baseline tests on IBM Analytics Engine.
+3. Run comparison tests on watsonx.data.
+4. Compare execution times.
+5. Analyze query plans.
+6. Optimize as needed.
 
-**Performance Documentation:**
-- [Spark Performance Tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html)
-- [watsonx.data Query Optimization](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-spark_overview)
+**Performance documentation:**
+- [Spark performance tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html)
+- [watsonx.data query optimization](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-spark_overview)
 
-## Performance Considerations
+## Performance considerations
 
-### Data Layout Optimization
+### Data layout optimization
 
-**Partitioning Strategy:**
+**Partitioning strategy:**
 
-| Data Pattern | Recommended Partitioning | Benefits | Considerations |
-|--------------|-------------------------|----------|----------------|
-| **Time-series data** | Date columns (year, month, day) | Efficient time-range queries | Avoid over-partitioning |
+| Data pattern | Recommended partitioning | Benefits | Considerations |
+|---|---|---|---|
+| **Time-series data** | Date columns (year, month, and day) | Efficient time-range queries | Avoid over-partitioning |
 | **Geographic data** | Region, country | Location-based filtering | Balance partition size |
 | **Multi-tenant** | Tenant ID | Tenant isolation | Ensure even distribution |
 | **Event data** | Event type, date | Category-based queries | Monitor partition count |
 
-**Partitioning Best Practices:**
-- Target 128MB - 1GB per partition
-- Avoid creating too many small partitions (< 10MB)
-- Avoid too few large partitions (> 2GB)
-- Partition by frequently filtered columns
-- Consider query patterns when designing partitions
+**Partitioning best practices:**
+- Target 128 MB–1 GB per partition.
+- Avoid creating too many small partitions (< 10 MB).
+- Avoid too few large partitions (> 2 GB).
+- Partition by frequently filtered columns.
+- Consider query patterns when designing partitions.
 
-**File Size Optimization:**
+**File size optimization:**
 
-| File Size | Impact | Recommendation |
-|-----------|--------|----------------|
-| **< 10MB** | Too many small files, slow metadata operations | Coalesce files |
-| **10MB - 128MB** | Acceptable but not optimal | Consider consolidation |
-| **128MB - 1GB** | Optimal range | Maintain this range |
-| **> 1GB** | Large files, reduced parallelism | Repartition data |
+| File size | Impact | Recommendation |
+|---|---|---|
+| **< 10 MB** | Too many small files, slow metadata operations | Coalesce files |
+| **10 MB–128 MB** | Acceptable but not optimal | Consider consolidation |
+| **128 MB–1 GB** | Optimal range | Maintain this range |
+| **> 1 GB** | Large files, reduced parallelism | Repartition data |
 
-**Compression Comparison:**
+**Compression comparison:**
 
-| Codec | Compression Ratio | Speed | CPU Usage | Best For |
-|-------|------------------|-------|-----------|----------|
+| Codec | Compression ratio | Speed | CPU usage | Best for |
+|---|---|---|---|---|
 | **Snappy** | Moderate | Fast | Low | General purpose (recommended) |
 | **Gzip** | High | Slow | High | Cold data, archival |
 | **Zstd** | High | Moderate | Moderate | Balanced performance |
 | **LZ4** | Low | Very Fast | Very Low | Hot data, frequent access |
 
 **Documentation:**
-- [Parquet Compression](https://parquet.apache.org/docs/file-format/data-pages/compression/)
-- [Spark Partitioning Guide](https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options)
+- [Parquet compression](https://parquet.apache.org/docs/file-format/data-pages/compression/)
+- [Spark partitioning guide](https://spark.apache.org/docs/latest/sql-performance-tuning.html#other-configuration-options)
 
-### Catalog Performance Optimization
+### Catalog performance optimization
 
-**Statistics Collection:**
+**Statistics collection:**
 
-| Statistics Type | Purpose | Collection Cost | Query Benefit | Recommendation |
-|----------------|---------|-----------------|---------------|----------------|
-| **Table Statistics** | Row count, size | Low | High | Collect for all tables |
-| **Column Statistics** | Min, max, distinct count | Medium | Very High | Collect for filter columns |
-| **Histogram Statistics** | Data distribution | High | Very High | Collect for join columns |
+| Statistics type | Purpose | Collection cost | Query benefit | Recommendation |
+|---|---|---|---|---|
+| **Table statistics** | Row count, size | Low | High | Collect for all tables |
+| **Column statistics** | Min, max, distinct count | Medium | Very High | Collect for filter columns |
+| **Histogram statistics** | Data distribution | High | Very High | Collect for join columns |
 
-**Caching Strategy:**
+**Caching strategy:**
 
-| Cache Type | Use Case | Memory Impact | Performance Gain | When to Use |
-|------------|----------|---------------|------------------|-------------|
-| **Table Cache** | Frequently accessed tables | High | Very High | Small, hot tables |
-| **Query Result Cache** | Repeated queries | Medium | High | Dashboard queries |
-| **Metadata Cache** | Catalog operations | Low | Medium | Always enabled |
-
-**Documentation:**
-- [Spark SQL Statistics](https://spark.apache.org/docs/latest/sql-performance-tuning.html#statistics-collection)
-- [watsonx.data Catalog Optimization](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-catalog_overview)
-
-### Query Optimization Techniques
-
-**Optimization Comparison:**
-
-| Technique | IBM Analytics Engine Support | watsonx.data Support | Performance Impact | Implementation Effort |
-|-----------|-------------|-------------|--------------------|-----------------------|
-| **Predicate Pushdown** | ✓ | ✓ Enhanced | High | Low |
-| **Column Pruning** | ✓ | ✓ Enhanced | High | Low |
-| **Partition Pruning** | ✓ | ✓ Enhanced | Very High | Low |
-| **Adaptive Query Execution** | ✓ | ✓ Enhanced | High | Low (automatic) |
-| **Cost-Based Optimization** | ✓ | ✓ Enhanced | High | Medium (requires statistics) |
-
-**Query Optimization Best Practices:**
-- Select only required columns (avoid SELECT *)
-- Filter early in query execution
-- Use appropriate join strategies
-- Leverage partitioning for filtering
-- Collect and maintain statistics
-- Enable adaptive query execution
+| Cache type | Use case | Memory impact | Performance gain | When to use |
+|---|---|---|---|---|
+| **Table cache** | Frequently accessed tables | High | Very High | Small, hot tables |
+| **Query result cache** | Repeated queries | Medium | High | Dashboard queries |
+| **Metadata cache** | Catalog operations | Low | Medium | Always enabled |
 
 **Documentation:**
-- [Spark SQL Optimization](https://spark.apache.org/docs/latest/sql-performance-tuning.html)
-- [Query Execution Plans](https://spark.apache.org/docs/latest/sql-ref-syntax-qry-explain.html)
+- [Spark SQL statistics](https://spark.apache.org/docs/latest/sql-performance-tuning.html#statistics-collection)
+- [watsonx.data catalog optimization](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-catalog_overview)
 
-### Cost Optimization
+### Query optimization techniques
 
-**Cost Factors Comparison:**
+**Optimization comparison:**
 
-| Factor | IBM Analytics Engine Model | watsonx.data Model | Optimization Strategy |
-|--------|-----------|-----------|----------------------|
+| Technique | IBM Analytics Engine support | watsonx.data support | Performance impact | Implementation effort |
+|---|---|---|---|---|
+| **Predicate pushdown** | ✓ | ✓ Enhanced | High | Low |
+| **Column pruning** | ✓ | ✓ Enhanced | High | Low |
+| **Partition pruning** | ✓ | ✓ Enhanced | Very High | Low |
+| **Adaptive query execution** | ✓ | ✓ Enhanced | High | Low (automatic) |
+| **Cost-based optimization** | ✓ | ✓ Enhanced | High | Medium (requires statistics) |
+
+**Query optimization best practices:**
+- Select only required columns (avoid `SELECT *`).
+- Filter early in query execution.
+- Use appropriate join strategies.
+- Leverage partitioning for filtering.
+- Collect and maintain statistics.
+- Enable adaptive query execution.
+
+**Documentation:**
+- [Spark SQL optimization](https://spark.apache.org/docs/latest/sql-performance-tuning.html)
+- [Query execution plans](https://spark.apache.org/docs/latest/sql-ref-syntax-qry-explain.html)
+
+### Cost optimization
+
+**Cost factors comparison:**
+
+| Factor | IBM Analytics Engine model | watsonx.data model | Optimization strategy |
+|---|---|---|---|
 | **Compute** | Dedicated clusters | Pay-per-use engines | Pause engines when idle |
 | **Storage** | Separate billing | Separate billing | Use lifecycle policies |
-| **Data Transfer** | Egress charges | Egress charges | Minimize cross-region transfers |
+| **Data transfer** | Egress charges | Egress charges | Minimize cross-region transfers |
 | **Metadata** | Included | Included | Optimize catalog structure |
 
-**Cost Optimization Strategies:**
-1. **Engine Management:** Pause engines during idle periods
-2. **Storage Optimization:** Use compression and efficient formats
-3. **Query Optimization:** Reduce data scanned through partitioning
-4. **Lifecycle Policies:** Move cold data to cheaper storage tiers
-5. **Resource Sizing:** Right-size engines for workload requirements
+**Cost optimization strategies:**
+1. **Engine management:** Pause engines during idle periods.
+2. **Storage optimization:** Use compression and efficient formats.
+3. **Query optimization:** Reduce data scanned through partitioning.
+4. **Lifecycle policies:** Move cold data to cheaper storage tiers.
+5. **Resource sizing:** Right-size engines for workload requirements.
 
 **Documentation:**
-- [watsonx.data Pricing](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-pricing)
-- [Cost Optimization Guide](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-cost_optimization)
+- [watsonx.data pricing](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-pricing)
+- [Cost optimization guide](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-cost_optimization)
 
-## Migration Checklist
+## Migration checklist
 
-### Pre-Migration Phase
+### Pre-migration phase
 
-**Data Assessment:**
+**Data assessment:**
 - [ ] Inventory all data sources and locations
 - [ ] Document data volumes and growth rates
-- [ ] Identify critical vs. non-critical datasets
+- [ ] Identify critical vs non-critical datasets
 - [ ] Assess data formats and compression
 - [ ] Review data retention and compliance requirements
 - [ ] Document current access patterns and query workloads
 
 **Planning:**
-- [ ] Choose migration strategy (in-place, copy, phased)
+- [ ] Choose migration strategy (in-place, copy, or phased)
 - [ ] Design catalog structure and naming conventions
 - [ ] Plan partitioning strategy for key datasets
 - [ ] Identify datasets for Iceberg conversion
 - [ ] Create migration timeline and milestones
 - [ ] Define success criteria and validation approach
 
-**Infrastructure Setup:**
+**Infrastructure setup:**
 - [ ] Set up watsonx.data storage buckets and permissions
 - [ ] Configure catalog and schema structure
 - [ ] Establish network connectivity
@@ -525,7 +500,7 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - [ ] Create test environment for validation
 - [ ] Document rollback procedures
 
-### During Migration Phase
+### During migration phase
 
 **Execution:**
 - [ ] Start with pilot datasets (non-critical)
@@ -551,7 +526,7 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - [ ] Adjust strategy based on findings
 - [ ] Communicate progress to stakeholders
 
-### Post-Migration Phase
+### Post-migration phase
 
 **Validation:**
 - [ ] Run final comprehensive validation on all datasets
@@ -569,7 +544,7 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - [ ] Right-size engine configurations
 - [ ] Implement cost optimization measures
 
-**Documentation and Training:**
+**Documentation and training:**
 - [ ] Update technical documentation
 - [ ] Create runbooks for common operations
 - [ ] Document lessons learned
@@ -585,150 +560,150 @@ watsonx.data provides native support for modern lakehouse table formats with adv
 - [ ] Communicate migration completion
 - [ ] Schedule post-migration review
 
-## Best Practices
+## Best practices
 
-### Data Organization
+### Data organization
 
-**Naming Conventions:**
+**Naming conventions:**
 
 | Component | Pattern | Example | Purpose |
-|-----------|---------|---------|---------|
+|---|---|---|---|
 | **Catalog** | `<domain>_catalog` | `sales_catalog` | Domain separation |
 | **Schema** | `<team>_<environment>` | `analytics_prod` | Team and environment isolation |
 | **Table** | `<entity>_<type>` | `customer_master` | Clear entity identification |
 
-**Catalog Structure Best Practices:**
-- Use consistent naming across all components
-- Separate production and non-production data
-- Organize by business domain or team
-- Document catalog structure and conventions
-- Implement access controls at schema level
+**Catalog structure best practices:**
+- Use consistent naming across all components.
+- Separate production and non-production data.
+- Organize by business domain or team.
+- Document catalog structure and conventions.
+- Implement access controls at schema level.
 
-### Validation Best Practices
+### Validation best practices
 
-**Multi-Level Validation Approach:**
+**Multi-level validation approach:**
 
-| Level | Validation Type | Frequency | Automation | Purpose |
-|-------|----------------|-----------|------------|---------|
+| Level | Validation type | Frequency | Automation | Purpose |
+|---|---|---|---|---|
 | **Level 1** | Row count | Every migration | Automated | Basic integrity |
 | **Level 2** | Schema check | Every migration | Automated | Structure verification |
 | **Level 3** | Sample data | Critical datasets | Semi-automated | Content validation |
 | **Level 4** | Full checksum | Critical datasets | Manual | Complete integrity |
 | **Level 5** | Performance | All datasets | Automated | Query optimization |
 
-**Validation Recommendations:**
-- Automate validation wherever possible
-- Create reusable validation scripts
-- Log all validation results
-- Run validation after each migration batch
-- Establish clear pass/fail criteria
-- Document validation failures and resolutions
+**Validation recommendations:**
+- Automate validation wherever possible.
+- Create reusable validation scripts.
+- Log all validation results.
+- Run validation after each migration batch.
+- Establish clear pass and fail criteria.
+- Document validation failures and resolutions.
 
-### Performance Best Practices
+### Performance best practices
 
-**Data Layout Optimization:**
-- Right-size file sizes (128MB - 1GB optimal)
-- Use appropriate compression (Snappy recommended)
-- Partition strategically based on query patterns
-- Avoid over-partitioning (< 1GB per partition)
-- Consolidate small files regularly
+**Data layout optimization:**
+- Right-size file sizes (128 MB–1 GB optimal).
+- Use appropriate compression (Snappy recommended).
+- Partition strategically based on query patterns.
+- Avoid over-partitioning (< 1 GB per partition).
+- Consolidate small files regularly.
 
-**Catalog Optimization:**
-- Collect and maintain table statistics
-- Use catalog-based queries for better optimization
-- Enable adaptive query execution
-- Cache frequently accessed datasets
-- Monitor and tune based on usage patterns
+**Catalog optimization:**
+- Collect and maintain table statistics.
+- Use catalog-based queries for better optimization.
+- Enable adaptive query execution.
+- Cache frequently accessed datasets.
+- Monitor and tune based on usage patterns.
 
-**Query Optimization:**
-- Review and optimize query execution plans
-- Identify and optimize slow queries
-- Use predicate pushdown and column pruning
-- Leverage partitioning for filtering
-- Monitor query performance over time
+**Query optimization:**
+- Review and optimize query execution plans.
+- Identify and optimize slow queries.
+- Use predicate pushdown and column pruning.
+- Leverage partitioning for filtering.
+- Monitor query performance over time.
 
-## Troubleshooting Guide
+## Troubleshooting guide
 
-### Common Issues and Solutions
+### Common issues and solutions
 
-| Issue | Symptoms | Likely Cause | Solution | Prevention |
-|-------|----------|--------------|----------|------------|
+| Issue | Symptoms | Likely cause | Solution | Prevention |
+|---|---|---|---|---|
 | **Row count mismatch** | Different counts between source and target | Incomplete migration, duplicate writes | Re-run migration with overwrite mode | Use transactional writes |
 | **Schema mismatch** | Type errors, missing columns | Schema evolution, incompatible types | Use schema evolution or explicit schema | Document schema changes |
 | **Performance degradation** | Slower queries than IBM Analytics Engine | Poor partitioning, small files | Optimize file layout, collect statistics | Plan partitioning upfront |
 | **Catalog registration failure** | Cannot create tables | Permission issues, invalid paths | Verify storage permissions and paths | Test permissions before migration |
 | **Access denied errors** | Cannot read data | IAM configuration issues | Review IAM policies and roles | Configure access controls early |
 
-### Diagnostic Approach
+### Diagnostic approach
 
-**Step 1: Identify the Issue**
-- Review error messages and logs
-- Check validation results
-- Compare expected vs. actual behavior
-- Isolate affected datasets or queries
+**Step 1: Identify the issue**
+- Review error messages and logs.
+- Check validation results.
+- Compare expected vs actual behavior.
+- Isolate affected datasets or queries.
 
-**Step 2: Gather Information**
-- Check storage permissions
-- Verify catalog registration
-- Review query execution plans
-- Examine file sizes and partitioning
+**Step 2: Gather information**
+- Check storage permissions.
+- Verify catalog registration.
+- Review query execution plans.
+- Examine file sizes and partitioning.
 
-**Step 3: Implement Solution**
-- Apply appropriate fix based on diagnosis
-- Re-run validation tests
-- Monitor for recurrence
-- Document resolution
+**Step 3: Implement solution**
+- Apply appropriate fix based on diagnosis.
+- Re-run validation tests.
+- Monitor for recurrence.
+- Document resolution.
 
-**Step 4: Prevent Recurrence**
-- Update procedures and documentation
-- Add validation checks
-- Implement monitoring alerts
-- Share lessons learned with team
+**Step 4: Prevent recurrence**
+- Update procedures and documentation.
+- Add validation checks.
+- Implement monitoring alerts.
+- Share lessons learned with team.
 
 ## Summary
 
 Data migration from IBM Analytics Engine to watsonx.data focuses on metadata migration rather than physical data movement. Success depends on:
 
-**Key Success Factors:**
-1. **In-place migration** - Register existing data in watsonx.data catalog without moving files
-2. **Comprehensive validation** - Verify data integrity and performance at multiple levels
-3. **Phased approach** - Migrate incrementally to reduce risk and allow learning
-4. **Performance optimization** - Leverage catalog features and modern table formats
-5. **Continuous monitoring** - Track performance and optimize based on usage patterns
+**Key success factors:**
+1. **In-place migration** - Register existing data in watsonx.data catalog without moving files.
+2. **Comprehensive validation** - Verify data integrity and performance at multiple levels.
+3. **Phased approach** - Migrate incrementally to reduce risk and allow learning.
+4. **Performance optimization** - Leverage catalog features and modern table formats.
+5. **Continuous monitoring** - Track performance and optimize based on usage patterns.
 
-**Migration Benefits:**
+**Migration benefits:**
 - Enhanced data governance through catalog management
 - Improved query performance with metadata optimization
-- Support for modern table formats (Iceberg, Hudi, Delta Lake)
+- Support for modern table formats (Iceberg, Hudi, and Delta Lake)
 - Better cost management with pay-per-use model
 - Future-ready platform with active development
 
-**Next Steps:**
-- Review migration strategies and choose appropriate approach
-- Complete pre-migration checklist
-- Start with pilot datasets to validate process
-- Scale to critical and remaining datasets
-- Optimize and monitor post-migration
+**Next steps:**
+- Review migration strategies and choose appropriate approach.
+- Complete pre-migration checklist.
+- Start with pilot datasets to validate process.
+- Scale to critical and remaining datasets.
+- Optimize and monitor post-migration.
 
-## Additional Resources
+## Additional resources
 
-### IBM Documentation
-- [IBM Analytics Engine Getting Started](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-getting-started)
-- [IBM Analytics Engine Data Sources](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-cos-concepts)
-- [watsonx.data Overview](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-getting-started)
-- [watsonx.data Storage Management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt)
+### IBM documentation
+- [IBM Analytics Engine getting started](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-getting-started)
+- [IBM Analytics Engine data sources](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-cos-concepts)
+- [watsonx.data overview](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-getting-started)
+- [watsonx.data storage management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt)
 - [watsonx.data Catalog API](https://cloud.ibm.com/apidocs/watsonxdata#list-catalogs)
-- [watsonx.data Spark Engine](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-spark_overview)
+- [watsonx.data Spark engine](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-spark_overview)
 
-### Apache Spark Documentation
-- [Spark SQL Guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)
-- [Spark Data Sources](https://spark.apache.org/docs/latest/sql-data-sources.html)
-- [Spark Performance Tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html)
-- [Spark Migration Guide](https://spark.apache.org/docs/latest/sql-migration-guide.html)
+### Apache Spark documentation
+- [Spark SQL guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)
+- [Spark data sources](https://spark.apache.org/docs/latest/sql-data-sources.html)
+- [Spark performance tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html)
+- [Spark migration guide](https://spark.apache.org/docs/latest/sql-migration-guide.html)
 
-### Table Format Documentation
+### Table format documentation
 - [Apache Iceberg](https://iceberg.apache.org/docs/latest/)
 - [Apache Hudi](https://hudi.apache.org/docs/overview)
 - [Delta Lake](https://docs.delta.io/latest/index.html)
-- [Parquet Format](https://parquet.apache.org/docs/)
-- [ORC Format](https://orc.apache.org/docs/)
+- [Parquet format](https://parquet.apache.org/docs/)
+- [ORC format](https://orc.apache.org/docs/)
