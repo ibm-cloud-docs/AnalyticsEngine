@@ -14,6 +14,18 @@ toc:
       id: learn
       topics:
       - deprecation.md
+      - migration.md
+      - topicgroup:
+          label: Migration
+          topics:
+          - migration_ref.md
+          - wxd-ae-ovrvw.md
+          - wxd_ae_auth.md
+          - 3wxd-ae-plan.md
+          - wxd-ae-appln.md
+          - wxd-ae-api.md
+          - wxd-ae-migrtn.md
+          - wxd-ae-rollbk.md
       - getting-started.md
       - release-notes-serverless.md
   - navgroup:
