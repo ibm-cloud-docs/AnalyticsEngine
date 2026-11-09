@@ -4,11 +4,10 @@ copyright:
   years: 2026
 lastupdated: "2026-11-09"
 
-keywords:deprecation of service
-
 subcollection: AnalyticsEngine
 
 ---
+
 
 {{site.data.keyword.attribute-definition-list}}
 
