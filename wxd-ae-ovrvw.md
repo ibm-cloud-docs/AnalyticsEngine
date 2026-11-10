@@ -2,22 +2,22 @@
 
 ## Introduction
 
-This document provides detailed technical guidance for migrating Apache Spark workloads from **IBM Analytics Engine** to **watsonx.data Spark engine**. It serves as a comprehensive overview of the architectural differences, key changes, and considerations for organizations planning to transition their analytics workloads.
+Plan your migration from IBM Analytics Engine to watsonx.data Spark engine. Review the architectural differences, key changes, and technical considerations that can influence workload compatibility, performance, and operations.
 
-This guide is designed for architects, developers, and operations teams who need to understand the migration landscape and prepare for a successful transition.
+Architects, developers, and operations teams can use this guidance to evaluate migration readiness, address potential challenges, and successfully transition analytics workloads.
 
 ### Benefits of moving to the watsonx.data Spark engine
 
-watsonx.data Spark engine is a modern, managed Spark execution environment designed to support scalable, secure, and cost-efficient analytics workloads within a unified lakehouse architecture.
+watsonx.data Spark engine is a modern, managed Spark execution environment that is designed to support scalable, secure, and cost-efficient analytics workloads within a unified lakehouse architecture.
 
-**Key benefits include:**
-- **Elastic, on-demand execution**: Scale Spark resources dynamically based on workload demands.
-- **Modern lakehouse architecture**: Unified data lake and warehouse capabilities with multiple query engines.
-- **Improved performance**: Optimized for modern data formats (Iceberg, Hudi, and Delta Lake) and workloads.
-- **Enhanced data governance**: Integrated catalog management with versioning and lineage tracking.
-- **Enterprise-grade security**: Advanced IAM integration and role-based access control.
-- **Cost optimization**: Pay-per-use model with engine pause/resume capabilities.
-- **Future-ready platform**: Active development with continuous feature enhancements.
+
+- Elastic, on-demand execution: Scale Spark resources dynamically based on workload demands.
+- Modern lakehouse architecture: Unified data lake and warehouse capabilities with multiple query engines.
+- Improved performance: Optimized for modern data formats (Iceberg, Hudi, and Delta Lake) and workloads.
+- Enhanced data governance: Integrated catalog management with versioning and lineage tracking.
+- Enterprise-grade security: Advanced IAM integration and role-based access control.
+- Cost optimization: Pay-per-use model with engine pause or resume capabilities.
+- Continuously evolving platform: Active development with continuous feature enhancements.
 
 
 ## Platform comparison
@@ -42,38 +42,38 @@ watsonx.data is a next-generation data lakehouse platform that offers:
 
 | Area | IBM Analytics Engine | watsonx.data |
 |---|---|---|
-| **Execution model** | Persistent Spark clusters | Elastic, engine-based execution |
-| **Architecture** | Cluster-based compute | Lakehouse with multiple engines |
-| **Primary engine** | Apache Spark only | Presto, Spark, and more |
-| **Scaling** | Manual or limited autoscaling | Automatic and dynamic scaling |
-| **Storage model** | Coupled with compute | Decoupled storage and compute |
-| **Data formats** | Traditional formats (Parquet, ORC) | Open table formats (Iceberg, Hudi, and Delta Lake) |
-| **Spark runtime** | Fixed per cluster | Continuously updated |
-| **Security model** | Cluster-scoped | IAM-based with instance-level control |
-| **Governance** | Basic Hive metastore | Advanced catalog with versioning |
-| **Resource allocation** | Static | Static and dynamic with pause/resume |
+| Execution model | Persistent Spark clusters | Elastic, engine-based execution |
+| Architecture | Cluster-based compute | Lakehouse with multiple engines |
+| Primary engine | Apache Spark only | Presto, Spark, and more |
+| Scaling | Manual or limited autoscaling | Automatic and dynamic scaling |
+| Storage model | Coupled with compute | Decoupled storage and compute |
+| Data formats | Traditional formats (Parquet, ORC) | Open table formats (Iceberg, Hudi, and Delta Lake) |
+| Spark runtime | Fixed per cluster | Continuously updated |
+| Security model | Cluster-scoped | IAM-based with instance-level control |
+| Governance | Basic Hive metastore | Advanced catalog with versioning |
+| Resource allocation | Static | Static and dynamic with pause or resume |
 
 ## Architecture differences
 
 ### IBM Analytics Engine architecture
 
-![IBM Analytics Engine architecture overview](./assets/IAE_Arch.jpg)
+![IBM Analytics Engine architecture overview](images/IAE_Arch.jpg)
 
 ### watsonx.data architecture
 
-![watsonx.data architecture overview](./assets/WXD_Arch.jpg)
+![watsonx.data architecture overview](images/WXD_Arch.jpg)
 
 ### Key architectural changes
 
-1. **Compute layer**
+#### Compute layer
    - IBM Analytics Engine: Single Spark cluster per instance; users can have multiple instances if needed.
    - watsonx.data: Multiple independent engines (Presto, Spark, and others) that can be managed separately in one watsonx.data instance; users can have multiple instances if needed.
 
-2. **Storage integration**
+#### Storage integration
    - IBM Analytics Engine: Direct integration with IBM Cloud Object Storage.
    - watsonx.data: Support for multiple storage backends with open table formats.
 
-3. **Resource management**
+#### Resource management
    - IBM Analytics Engine: Cluster-level resource allocation.
    - watsonx.data: Engine-level resource allocation with dynamic scaling.
 
@@ -85,33 +85,33 @@ watsonx.data is a next-generation data lakehouse platform that offers:
 - **watsonx.data**: Bearer token and `AuthInstanceId` header with instance CRN.
 - Enhanced IAM integration with instance-level access control.
 - More granular role-based access control (RBAC).
-- Different service credential management approach.
+- Different approach to manage the service credential.
 
 ### 2. API structure and endpoints
-- **IBM Analytics Engine**: `https://api.{region}.ae.cloud.ibm.com/v3/analytics_engines/{instance_id}`
-- **watsonx.data**: `https://{region}.lakehouse.cloud.ibm.com/lakehouse/api/v3/spark_engines/{engine_id}`
+- IBM Analytics Engine: `https://api.{region}.ae.cloud.ibm.com/v3/analytics_engines/{instance_id}`
+- watsonx.data: `https://{region}.lakehouse.cloud.ibm.com/lakehouse/api/v3/spark_engines/{engine_id}`
 - New REST API endpoints with different resource paths.
 - Enhanced monitoring and observability APIs.
 - Different response structures and error handling.
 
 ### 3. Resource model and instance management
-- **IBM Analytics Engine**: One instance = One Spark cluster.
-- **watsonx.data**: One instance can have multiple engines (Spark, Presto, and others).
+- IBM Analytics Engine: One instance = One Spark cluster.
+- watsonx.data: One instance can have multiple engines (Spark, Presto, and others).
 - Shift from cluster-based to engine-based provisioning.
 - New concepts: engines, catalogs, buckets, and schemas.
-- Engine lifecycle management (pause/resume for cost optimization).
+- Engine lifecycle management (pause or resume for cost optimization).
 - Different scaling and configuration options.
 
 ### 4. Job submission mechanism
-- **IBM Analytics Engine**: `POST /v3/analytics_engines/{instance_id}/spark_applications`
-- **watsonx.data**: `POST /lakehouse/api/v3/spark_engines/{engine_id}/applications`
+- IBM Analytics Engine: `POST /v3/analytics_engines/{instance_id}/spark_applications`
+- watsonx.data: `POST /lakehouse/api/v3/spark_engines/{engine_id}/applications`
 - Different application lifecycle management.
 - Enhanced application monitoring and logging capabilities.
 - New application state tracking and history.
 
 ### 5. Data formats and storage integration
 - Emphasis on open table formats (Iceberg, Hudi, and Delta Lake).
-- Catalog-managed tables recommended over direct storage access.
+- Catalog-managed tables are recommended over direct storage access.
 - Better support for schema evolution and versioning.
 - Improved data versioning and time travel capabilities.
 
@@ -124,25 +124,25 @@ watsonx.data is a next-generation data lakehouse platform that offers:
 ## Key similarities
 
 ### 1. Core Apache Spark programming model
-- **Spark SQL, DataFrames, and Datasets**: All APIs remain unchanged.
-- **RDD API**: Low-level RDD operations work identically.
-- **Spark Streaming**: Structured Streaming and DStreams supported.
-- **MLlib**: Machine learning libraries fully compatible.
-- **GraphX**: Graph processing APIs unchanged.
+- Spark SQL, DataFrames, and Datasets: All APIs remain unchanged.
+- RDD API: Low-level RDD operations work identically.
+- Spark Streaming: Structured Streaming and DStreams are supported.
+- MLlib: Machine learning libraries are fully compatible.
+- GraphX: Graph processing APIs are unchanged.
 - Spark application code is largely compatible with minimal changes.
 
 ### 2. Programming languages and development tools
-- **Languages**: Scala, Python (PySpark), Java, and R (SparkR).
-- **Development tools**: Same IDEs (IntelliJ, PyCharm, VS Code, and Jupyter).
-- **Build tools**: Maven, SBT, and Gradle continue to work.
-- **Package management**: pip, conda for Python dependencies.
+- Languages: Scala, Python (PySpark), Java, and R (SparkR).
+- Development tools: Same IDEs (IntelliJ, PyCharm, VS Code, and Jupyter).
+- Build tools: Maven, SBT, and Gradle continue to work.
+- Package management: pip, conda for Python dependencies.
 
 ### 3. Data sources and connectors
-- **File formats**: Parquet, ORC, CSV, JSON, and Avro.
-- **Object storage**: S3A protocol for accessing IBM Cloud Object Storage and S3.
-- **Databases**: JDBC and ODBC connectivity to relational databases.
-- **Streaming sources**: Kafka, Kinesis, and other streaming connectors.
-- **Data Source API**: Custom data source implementations compatible.
+- File formats: Parquet, ORC, CSV, JSON, and Avro.
+- Object storage: S3A protocol for accessing IBM Cloud Object Storage and S3.
+- Databases: JDBC and ODBC connectivity to relational databases.
+- Streaming sources: Kafka, Kinesis, and other streaming connectors.
+- Data source API: Custom data source implementations are compatible.
 
 ### 4. Spark configurations and tuning
 - Most Spark configuration properties (`spark.*`) remain valid.
@@ -160,4 +160,4 @@ watsonx.data is a next-generation data lakehouse platform that offers:
 ### 6. Spark versions
 - Same Spark versions supported (3.5.x, 4.0.x).
 - Version-specific features and APIs remain consistent.
-- Upgrade paths similar between platforms.
+- Upgrade paths are similar between platforms.
