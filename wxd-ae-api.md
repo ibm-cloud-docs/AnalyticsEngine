@@ -112,7 +112,7 @@ Important notes:
 
 Documentation:
 - [watsonx.data API Reference](https://cloud.ibm.com/apidocs/watsonxdata)
-- [watsonx.data Regions and Endpoints](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_wxd#reg_cld)
+- [watsonx.data Regions and Endpoints](https://www.ibm.com/docs/en/watsonxdata/saas?topic=administration-cloud)
 
 For IBM Analytics Engine customers:
 - IBM Analytics Engine authentication example: [IBM Analytics Engine API Reference](https://cloud.ibm.com/apidocs/ibm-analytics-engine-v3#authentication)
@@ -569,7 +569,7 @@ Method 1: Using the watsonx.data console
 
 Method 2: Using the watsonx.data VS Code extension
 
-The watsonx.data VS Code extension provides an integrated development experience for submitting and managing Spark applications directly from your IDE. For detailed instructions on installing and by using the extension, refer to the [watsonx.data VS Code extension documentation](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-ide_integration).
+The watsonx.data VS Code extension provides an integrated development experience for submitting and managing Spark applications directly from your IDE. For detailed instructions on installing and by using the extension, refer to the [watsonx.data VS Code extension documentation](https://www.ibm.com/docs/en/watsonxdata/saas?topic=spark-visual-studio-code-runtime).
 
 Method 3: Using the API
 
@@ -1203,8 +1203,8 @@ spark.sql("SELECT * FROM iceberg_data.schema.table")
 ```
 
 Documentation:
-- [watsonx.data Storage Overview](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_overview)
-- [watsonx.data Storage Configuration](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_bucket)
+- [watsonx.data Storage Overview and Configuration](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storages-adding-storage)
+
 
 > IBM Analytics Engine comparison: IBM Analytics Engine requires manual Cloud Object Storage configuration during instance creation. See [IBM Analytics Engine Storage Configuration](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-provisioning-serverless&q=cos&tags=AnalyticsEngine&offset=10#rest-api-provisioning) for comparison.
 

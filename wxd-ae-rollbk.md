@@ -2,19 +2,19 @@
 
 ## Overview
 
-Migrating from IBM Analytics Engine to watsonx.data Spark engine requires careful risk management, well-defined rollback procedures, and operational excellence. This document provides comprehensive guidance on identifying and mitigating migration risks, implementing effective rollback strategies, establishing monitoring practices, and ensuring cost optimization throughout the migration lifecycle.
+Migrating from IBM Analytics Engine to watsonx.data Spark engine requires careful risk management, well-defined rollback procedures, and operational excellence. The following document provides comprehensive guidance on identifying and mitigating migration risks, implementing effective rollback strategies, establishing monitoring practices, and can ensure cost optimization throughout the migration lifecycle.
 
-**Key principles:**
+Key principles:
 - Proactive risk identification and mitigation
 - Clear rollback triggers and procedures
 - Comprehensive monitoring and observability
 - Continuous cost optimization
 - Operational readiness before cutover
 
-**Documentation references:**
+Documentation references:
 - [IBM Analytics Engine documentation](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-getting-started)
 - [watsonx.data API documentation](https://cloud.ibm.com/apidocs/watsonxdata#intro)
-- [watsonx.data monitoring](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-monitor)
+- [watsonx.data monitoring](https://www.ibm.com/docs/en/watsonxdata/saas?topic=spark-monitoring-debugging)
 
 ---
 
@@ -24,46 +24,46 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 | Risk | Impact | Mitigation |
 |---|---|---|
-| **Incompatible libraries or UDFs** | Application failures | Test all custom code in dev environment before migration |
-| **Misconfigured IAM authentication** | Access denied errors | Validate IAM roles and policies before production |
-| **Job failures due to resource misallocation** | Performance issues, timeouts | Review and optimize Spark configurations, right-size engines |
-| **Performance regressions on large workloads** | SLA violations | Establish baselines, conduct performance testing |
-| **Data integrity issues** | Incorrect analytics | Multi-level validation (row counts, checksums, and schema) |
-| **Security and access control gaps** | Compliance violations | Review IAM policies, enable audit logging |
+| Incompatible libraries or UDFs | Application failures | Test all custom code in the dev environment before migration |
+| Misconfigured IAM authentication | Access denied errors | Validate IAM roles and policies before production |
+| Job failures due to resource misallocation | Performance issues, timeouts | Review and optimize Spark configurations, right-size engines |
+| Performance regressions on large workloads | SLA violations | Establish baselines, conduct performance testing |
+| Data integrity issues | Incorrect analytics | Multi-level validation (row counts, checksums, and schema) |
+| Security and access control gaps | Compliance violations | Review IAM policies, enable audit logging |
 
 ### Risk mitigation quick actions
 
-1. **Conduct pilot migrations** on non-critical workloads first.
-2. **Validate IAM roles and policies** before running production jobs.
-3. **Monitor job execution logs and metrics** continuously.
-4. **Review resource allocation** and optimize Spark configurations.
-5. **Implement comprehensive validation** for all data migrations.
-6. **Test rollback procedures** in non-production environments.
+1. Conduct pilot migrations on noncritical workloads first.
+2. Validate IAM roles and policies before you run production jobs.
+3. Monitor job execution logs and metrics continuously.
+4. Review resource allocation and optimize Spark configurations.
+5. Implement comprehensive validation for all data migrations.
+6. Test rollback procedures in nonproduction environments.
 
 ### Rollback strategy essentials
 
-**When to roll back:**
+When to roll back:
 - Data integrity failures (>1% discrepancy)
-- Critical application failures (>50% of apps failing)
+- Critical application failures (>50% of application failure)
 - Security breaches detected
 - Performance degradation (>30% slower than baseline)
 
-**Rollback steps:**
-1. Keep original IBM Analytics Engine jobs operational until validation completes.
+Rollback steps:
+1. Keep the original IBM Analytics Engine jobs operational until validation completes.
 2. Retain original datasets for reprocessing.
 3. Define clear rollback criteria (failed validations and performance thresholds).
 4. Document and test rollback procedures.
-5. Maintain IBM Analytics Engine environment as fallback during transition.
+5. Maintain IBM Analytics Engine environment as a fallback during transition.
 
 ### Operational best practices
 
-**Monitoring:**
+Monitoring:
 - Monitor job execution metrics and system logs in real time.
 - Track resource usage and associated costs daily.
 - Review IAM policies periodically to maintain security.
 - Set up alerts for failures, performance issues, and cost anomalies.
 
-**Cost optimization:**
+Cost optimization:
 - Right-size engines based on workload requirements.
 - Use compression (Snappy recommended).
 - Implement storage lifecycle policies.
@@ -72,14 +72,14 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 ### Essential migration checklist
 
 - [ ] Authentication and authorization validated
-- [ ] IAM policies configured and tested
-- [ ] Applications migrated and tested in development environment
+- [ ] IAM policies that are configured and tested
+- [ ] Applications that are migrated and tested in development environment
 - [ ] Custom libraries and UDFs validated
-- [ ] Data migration completed and validated
-- [ ] Performance baselines established and verified
+- [ ] Data migration that is completed and validated
+- [ ] Performance baselines that are established and verified
 - [ ] Monitoring and alerting configured
 - [ ] Cost tracking and budgets set up
-- [ ] Rollback plan documented and tested
+- [ ] Rollback plan that is documented and tested
 - [ ] Team training completed
 - [ ] Stakeholder communication plan active
 
@@ -91,57 +91,57 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 | Risk category | Impact level | Likelihood | Priority | Mitigation complexity |
 |---|---|---|---|---|
-| **Data integrity** | Critical | Low | P1 | Medium |
-| **Performance degradation** | High | Medium | P1 | Medium |
-| **Application compatibility** | High | Medium | P1 | Low |
-| **Access control** | Critical | Low | P1 | Low |
-| **Cost overrun** | Medium | Medium | P2 | Low |
-| **Operational disruption** | High | Low | P1 | Medium |
-| **Knowledge gap** | Medium | High | P2 | Medium |
+| Data integrity | Critical | Low | P1 | Medium |
+| Performance degradation | High | Medium | P1 | Medium |
+| Application compatibility | High | Medium | P1 | Low |
+| Access control | Critical | Low | P1 | Low |
+| Cost overrun | Medium | Medium | P2 | Low |
+| Operational disruption | High | Low | P1 | Medium |
+| Knowledge gap | Medium | High | P2 | Medium |
 
 ### Critical risks (P1)
 
 #### Risk 1: Data integrity issues
 
-**Description:** Data loss, corruption, or inconsistency during migration could result in incorrect analytics and business decisions.
+Description: Data loss, corruption, or inconsistency during migration might result in incorrect analytics and business decisions.
 
-**Impact:**
+Impact:
 - Incorrect business insights and decisions
 - Compliance violations
 - Loss of customer trust
 - Potential financial losses
 
-**Likelihood:** Low (with proper validation)
+Likelihood: Low (with proper validation)
 
-**Indicators:**
+Indicators:
 - Row count mismatches between IBM Analytics Engine and watsonx.data
 - Schema inconsistencies
 - Checksum validation failures
 - Missing partitions or files
 - Duplicate records
 
-**Mitigation strategies:**
+Mitigation strategies:
 
 | Strategy | Implementation | Effectiveness | Cost |
 |---|---|---|---|
-| **Multi-level validation** | Implement row count, schema, checksum, and sample data validation | Very High | Low |
-| **Incremental migration** | Migrate data in batches with validation between batches | High | Medium |
-| **Parallel run period** | Run both systems simultaneously for comparison | Very High | High |
-| **Automated testing** | Create automated validation scripts | High | Low |
-| **Backup retention** | Keep IBM Analytics Engine data accessible during transition | High | Low |
+| Multi-level validation | Implement row count, schema, checksum, and sample data validation | Very High | Low |
+| Incremental migration | Migrate data in batches with validation between batches | High | Medium |
+| Parallel run period | Run both systems simultaneously for comparison | Very High | High |
+| Automated testing | Create automated validation scripts | High | Low |
+| Backup retention | Keep IBM Analytics Engine data accessible during transition | High | Low |
 
-**Prevention measures:**
-- [ ] Implement comprehensive validation framework
+Prevention measures:
+- [ ] Implement a comprehensive validation framework
 - [ ] Create automated validation scripts
 - [ ] Establish clear validation criteria and thresholds
 - [ ] Document validation procedures
-- [ ] Test validation process in non-production environment
-- [ ] Maintain IBM Analytics Engine environment as fallback during transition
+- [ ] Test validation process in a nonproduction environment
+- [ ] Maintain IBM Analytics Engine environment as a fallback during transition
 
-**Recovery actions:**
+Recovery actions:
 - Immediately halt migration if validation fails.
-- Investigate root cause of data discrepancies.
-- Re-run migration for affected datasets.
+- Investigate the root cause of data discrepancies.
+- Rerun migration for affected datasets.
 - Verify data integrity before proceeding.
 - Document issues and resolutions.
 
@@ -149,75 +149,75 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 #### Risk 2: Performance degradation
 
-**Description:** Applications may run slower on watsonx.data than on IBM Analytics Engine due to configuration differences, catalog overhead, or suboptimal resource allocation.
+Description: Applications can run slower on watsonx.data than on IBM Analytics Engine due to configuration differences, catalog overhead, or suboptimal resource allocation.
 
-**Impact:**
+Impact:
 - Increased job execution times
 - SLA violations
 - User dissatisfaction
 - Potential business impact from delayed insights
 
-**Likelihood:** Medium (without proper tuning)
+Likelihood: Medium (without proper tuning)
 
-**Indicators:**
+Indicators:
 - Query execution times exceed IBM Analytics Engine baseline by >20%
 - Increased resource utilization
 - Job failures due to timeouts
 - Increased costs due to longer runtimes
 - User complaints about performance
 
-**Mitigation strategies:**
+Mitigation strategies:
 
 | Strategy | Implementation | Effectiveness | Cost |
 |---|---|---|---|
-| **Performance baseline** | Establish IBM Analytics Engine performance metrics before migration | High | Low |
-| **Resource right-sizing** | Configure watsonx.data engines to match workload requirements | High | Low |
-| **Query optimization** | Collect statistics, optimize partitioning, and tune queries | Very High | Medium |
-| **Caching strategy** | Implement table and query result caching | High | Low |
-| **Gradual cutover** | Migrate non-critical workloads first to identify issues | High | Low |
+| Performance baseline | Establish IBM Analytics Engine performance metrics before migration | High | Low |
+| Resource right-sizing | Configure watsonx.data engines to match workload requirements | High | Low |
+| Query optimization | Collect statistics, optimize partitioning, and tune queries | Very High | Medium |
+| Caching strategy | Implement table and query result caching | High | Low |
+| Gradual cutover | Migrate noncritical workloads first to identify issues | High | Low |
 
-**Prevention measures:**
+Prevention measures:
 - [ ] Establish performance baselines for all critical workloads
 - [ ] Right-size watsonx.data engines based on workload analysis
 - [ ] Collect and maintain table statistics
 - [ ] Optimize data layout (partitioning, file sizes, and compression)
-- [ ] Test performance in non-production environment
+- [ ] Test performance in nonproduction environment
 - [ ] Create performance monitoring dashboards
 
 ---
 
 #### Risk 3: Application compatibility issues
 
-**Description:** Applications may fail or behave unexpectedly due to API changes, configuration differences, or platform-specific behaviors.
+Description: Applications can fail or behave unexpectedly due to API changes, configuration differences, or platform-specific behaviors.
 
-**Impact:**
+Impact:
 - Application failures and errors
 - Data pipeline disruptions
 - Business process interruptions
-- Emergency fixes and hotfixes required
+- Emergency fixes and test fixes required
 
-**Likelihood:** Medium (for complex applications)
+Likelihood: Medium (for complex applications)
 
-**Indicators:**
+Indicators:
 - Application runtime errors
 - Authentication and authorization failures
 - Job submission failures
 - Unexpected application behavior
 - Integration failures with downstream systems
 
-**Mitigation strategies:**
+Mitigation strategies:
 
 | Strategy | Implementation | Effectiveness | Cost |
 |---|---|---|---|
-| **Comprehensive testing** | Test all applications in watsonx.data environment before cutover | Very High | Medium |
-| **API mapping** | Document all API changes and update applications | High | Low |
-| **Phased migration** | Migrate simple applications first, complex ones last | High | Low |
-| **Parallel testing** | Run applications on both platforms for comparison | Very High | High |
+| Comprehensive testing | Test all applications in watsonx.data environment before cutover | Very High | Medium |
+| API mapping | Document all API changes and update applications | High | Low |
+| Phased migration | Migrate simple applications first, complex ones last | High | Low |
+| Parallel testing | Run applications on both platforms for comparison | Very High | High |
 
-**Prevention measures:**
+Prevention measures:
 - [ ] Review API comparison guide and identify required changes
 - [ ] Update application code for watsonx.data API compatibility
-- [ ] Test all applications in development environment
+- [ ] Test all applications in a development environment
 - [ ] Create application compatibility checklist
 - [ ] Document application-specific configurations
 
@@ -225,26 +225,26 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 #### Risk 4: Access control and security issues
 
-**Description:** Incorrect IAM configuration, permission issues, or security gaps could result in unauthorized access or inability to access data.
+Description: Incorrect IAM configuration, permission issues, or security gaps might result in unauthorized access or inability to access data.
 
-**Impact:**
+Impact:
 - Security breaches and data exposure
 - Compliance violations
 - Inability to access data or run applications
 - Audit failures
 
-**Likelihood:** Low (with proper planning)
+Likelihood: Low (with proper planning)
 
-**Mitigation strategies:**
+Mitigation strategies:
 
 | Strategy | Implementation | Effectiveness | Cost |
 |---|---|---|---|
-| **IAM review** | Review and document all IBM Analytics Engine access patterns | High | Low |
-| **RBAC implementation** | Implement fine-grained access controls in watsonx.data | Very High | Medium |
-| **Security testing** | Test access controls before production cutover | High | Low |
-| **Audit logging** | Enable comprehensive audit logging | High | Low |
+| IAM review | Review and document all IBM Analytics Engine access patterns | High | Low |
+| RBAC implementation | Implement fine-grained access controls in watsonx.data | Very High | Medium |
+| Security testing | Test access controls before production cutover | High | Low |
+| Audit logging | Enable comprehensive audit logging | High | Low |
 
-**Prevention measures:**
+Prevention measures:
 - [ ] Document current IBM Analytics Engine access patterns and permissions
 - [ ] Design watsonx.data access control model
 - [ ] Configure IAM policies and service IDs
@@ -259,23 +259,23 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 #### Rollback triggers
 
-**Automatic rollback triggers (immediate action required):**
+Automatic rollback triggers (immediate action required):
 
 | Trigger | Threshold | Action | Notification |
 |---|---|---|---|
-| **Data integrity failure** | >1% row count discrepancy | Immediate rollback | Critical alert to all stakeholders |
-| **Critical application failure** | >50% of critical apps failing | Immediate rollback | Critical alert to all stakeholders |
-| **Security breach** | Any unauthorized access detected | Immediate rollback | Critical alert to security team |
-| **Complete system outage** | watsonx.data unavailable >30 minutes | Immediate rollback | Critical alert to all stakeholders |
+| Data integrity failure | >1% row count discrepancy | Immediate rollback | Critical alert to all stakeholders |
+| Critical application failure | >50% of critical application failure | Immediate rollback | Critical alert to all stakeholders |
+| Security breach | Any unauthorized access detected | Immediate rollback | Critical alert to security team |
+| Complete system outage | watsonx.data unavailable >30 minutes | Immediate rollback | Critical alert to all stakeholders |
 
-**Manual rollback triggers (evaluation required):**
+Manual rollback triggers (evaluation required):
 
 | Trigger | Threshold | Action | Decision maker |
 |---|---|---|---|
-| **Performance degradation** | >30% slower than baseline | Evaluate rollback | Migration Lead + Platform Team |
-| **Partial application failures** | 10–50% of apps failing | Evaluate rollback | Migration Lead + Dev Team |
-| **Cost overrun** | >50% over budget | Evaluate rollback | Migration Lead + Finance |
-| **User complaints** | >20% of users reporting issues | Evaluate rollback | Migration Lead + Business Owner |
+| Performance degradation | >30% slower than baseline | Evaluate rollback | Migration Lead + Platform Team |
+| Partial application failures | 10–50% of apps failing | Evaluate rollback | Migration Lead + Dev Team |
+| Cost overrun | >50% over budget | Evaluate rollback | Migration Lead + Finance |
+| User complaints | >20% of users reporting issues | Evaluate rollback | Migration Lead + Business Owner |
 
 ---
 
@@ -283,21 +283,21 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 #### Phase 1: Pre-rollback assessment (15–30 minutes)
 
-**Steps:**
+Steps:
 
-1. **Confirm rollback trigger**
-   - [ ] Verify trigger condition is met
-   - [ ] Document specific issues encountered
+1. Confirm rollback trigger
+   - [ ] Verify the trigger condition is met
+   - [ ] Document-specific issues encountered
    - [ ] Assess impact on business operations
-   - [ ] Determine if fix-forward is possible
+   - [ ] Determine whether fix-forward is possible
 
-2. **Assess rollback scope**
+2. Assess rollback scope
    - [ ] Identify affected applications and datasets
-   - [ ] Determine if partial or full rollback is needed
+   - [ ] Determine whether partial or full rollback is needed
    - [ ] Estimate rollback duration
    - [ ] Identify dependencies
 
-3. **Stakeholder notification**
+3. Stakeholder notification
    - [ ] Notify migration lead and steering committee
    - [ ] Alert affected application teams
    - [ ] Inform business stakeholders
@@ -307,72 +307,72 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 #### Phase 2: Application rollback (30–60 minutes)
 
-**Steps:**
+Steps:
 
-1. **Stop watsonx.data applications**
+1. Stop watsonx.data applications
    - [ ] Pause or stop all running Spark applications on watsonx.data
-   - [ ] Cancel scheduled jobs pointing to watsonx.data
+   - [ ] Cancel scheduled jobs that point to watsonx.data
    - [ ] Disable watsonx.data job submission endpoints
-   - [ ] Verify no applications are running on watsonx.data
+   - [ ] Verify that no applications are running on watsonx.data
 
-2. **Revert application configurations**
+2. Revert application configurations
    - [ ] Update application connection strings to IBM Analytics Engine endpoints
    - [ ] Restore IBM Analytics Engine authentication tokens/credentials
    - [ ] Revert API endpoint URLs to IBM Analytics Engine
    - [ ] Update environment variables and configuration files
 
-3. **Restart applications on IBM Analytics Engine**
-   - [ ] Verify IBM Analytics Engine instance is running and accessible
+3. Restart applications on IBM Analytics Engine
+   - [ ] Verify that IBM Analytics Engine instance is running and accessible
    - [ ] Submit test job to IBM Analytics Engine to verify connectivity
    - [ ] Restart critical applications first
    - [ ] Restart remaining applications
    - [ ] Monitor application logs for errors
 
-4. **Verify application functionality**
+4. Verify application functions
    - [ ] Run smoke tests on critical applications
    - [ ] Verify data access and query execution
    - [ ] Check application logs for errors
-   - [ ] Confirm applications are processing data correctly
+   - [ ] Confirm that applications are processing data correctly
 
 ---
 
 #### Phase 3: Data rollback (if needed) (1–2 hours)
 
-**Steps:**
+Steps:
 
-1. **Assess data state**
-   - [ ] Identify data written to watsonx.data during migration
-   - [ ] Determine if data needs to be copied back to IBM Analytics Engine
+1. Assess data state
+   - [ ] Identify data that is written to watsonx.data during migration
+   - [ ] Determine whether data needs to be copied back to IBM Analytics Engine
    - [ ] Check for data inconsistencies
-   - [ ] Verify IBM Analytics Engine data is still intact
+   - [ ] Verify that IBM Analytics Engine data is still intact
 
-2. **Data synchronization (if needed)**
+2. Data synchronization (if needed)
    - [ ] Copy any new data from watsonx.data back to IBM Analytics Engine locations
    - [ ] Verify data integrity after copy
    - [ ] Update data references in applications
    - [ ] Validate data accessibility from IBM Analytics Engine
 
-> **Note:** For in-place migrations where data remained in object storage, data rollback is typically not needed.
+> Note: For in-place migrations where data remained in object storage, data rollback is typically not needed.
 
 ---
 
 #### Phase 4: Infrastructure rollback (30–60 minutes)
 
-**Steps:**
+Steps:
 
-1. **IBM Analytics Engine environment verification**
-   - [ ] Verify IBM Analytics Engine instance is running and healthy
+1. IBM Analytics Engine environment verification
+   - [ ] Verify that IBM Analytics Engine instance is running and healthy
    - [ ] Check IBM Analytics Engine resource availability
-   - [ ] Verify IBM Analytics Engine monitoring is active
-   - [ ] Confirm IBM Analytics Engine backup procedures are in place
+   - [ ] Verify that IBM Analytics Engine monitoring is active
+   - [ ] Confirm that IBM Analytics Engine backup procedures are in place
 
-2. **watsonx.data environment preservation**
+2. watsonx.data environment preservation
    - [ ] Pause watsonx.data engines to stop charges
    - [ ] Document watsonx.data configuration for future reference
    - [ ] Preserve watsonx.data logs for analysis
    - [ ] Keep watsonx.data environment for investigation
 
-3. **Update monitoring and alerting**
+3. Update monitoring and alerting
    - [ ] Reactivate IBM Analytics Engine monitoring dashboards
    - [ ] Update alerting rules to monitor IBM Analytics Engine
    - [ ] Disable watsonx.data-specific alerts
@@ -382,27 +382,27 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 #### Phase 5: Post-rollback validation (1–2 hours)
 
-**Steps:**
+Steps:
 
-1. **Functional validation**
+1. Functional validation
    - [ ] Run end-to-end tests on critical workflows
-   - [ ] Verify all applications are functioning correctly
+   - [ ] Verify that all applications are functioning correctly
    - [ ] Check data accessibility and query performance
-   - [ ] Confirm scheduled jobs are running
+   - [ ] Confirm that scheduled jobs are running
 
-2. **Performance validation**
+2. Performance validation
    - [ ] Compare performance against pre-migration baseline
    - [ ] Monitor resource utilization
    - [ ] Check for any performance anomalies
    - [ ] Verify SLA compliance
 
-3. **Stakeholder communication**
+3. Stakeholder communication
    - [ ] Notify stakeholders of rollback completion
-   - [ ] Provide status update on business operations
+   - [ ] Provide a status update on business operations
    - [ ] Communicate next steps and timeline
    - [ ] Schedule post-mortem meeting
 
-4. **Documentation**
+4. Documentation
    - [ ] Document rollback trigger and decision
    - [ ] Record rollback timeline and steps taken
    - [ ] Document issues encountered during rollback
@@ -412,20 +412,20 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 ### Rollback testing
 
-**Pre-migration rollback testing:**
+Pre-migration rollback testing:
 
-- [ ] **Test rollback procedures in non-production**
-  - Execute full rollback in development environment
+- [ ] Test rollback procedures in nonproduction
+  - Run full rollback in development environment
   - Time each phase of rollback
   - Identify potential issues
   - Refine procedures based on test results
 
-- [ ] **Validate rollback scripts**
+- [ ] Validate rollback scripts
   - Test all automation scripts
   - Verify configuration reversion
   - Check application restart procedures
 
-- [ ] **Train rollback team**
+- [ ] Train rollback team
   - Walk through rollback procedures
   - Assign roles and responsibilities
   - Practice communication protocols
@@ -440,11 +440,11 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 | Objective | Metrics | Tools | Frequency |
 |---|---|---|---|
-| **Application health** | Success rate, error rate, and execution time | watsonx.data console, logs | Real time |
-| **Performance** | Query latency, throughput, and resource utilization | watsonx.data monitoring, Spark UI | Real time |
-| **Cost** | Engine costs, storage costs, and data transfer | IBM Cloud Billing | Daily |
-| **Data quality** | Row counts, schema validation, and data freshness | Custom scripts | Per job |
-| **Security** | Access attempts and authentication failures | IBM Cloud Activity Tracker | Real time |
+| Application health | Success rate, error rate, and execution time | watsonx.data console, logs | Real time |
+| Performance | Query latency, throughput, and resource utilization | watsonx.data monitoring, Spark UI | Real time |
+| Cost | Engine costs, storage costs, and data transfer | IBM Cloud Billing | Daily |
+| Data quality | Row counts, schema validation, and data freshness | Custom scripts | Per job |
+| Security | Access attempts and authentication failures | IBM Cloud Activity Tracker | Real time |
 
 ---
 
@@ -454,10 +454,10 @@ Migrating from IBM Analytics Engine to watsonx.data Spark engine requires carefu
 
 | Metric | Description | Target | Alert threshold | Action |
 |---|---|---|---|---|
-| **Job success rate** | Percentage of successful job completions | >99% | <95% | Investigate failures |
-| **Job execution time** | Average time to complete jobs | Within 10% of baseline | >20% increase | Performance tuning |
-| **Job failure rate** | Percentage of failed jobs | <1% | >5% | Root cause analysis |
-| **Queue time** | Time jobs wait before execution | <5 minutes | >15 minutes | Scale engines |
+| Job success rate | Percentage of successful job completions | >99% | <95% | Investigate failures |
+| Job execution time | Average time to complete jobs | Within 10% of baseline | >20% increase | Performance tuning |
+| Job failure rate | Percentage of failed jobs | <1% | >5% | Root cause analysis |
+| Queue time | Time jobs wait before execution | <5 minutes | >15 minutes | Scale engines |
 
 #### Monitoring setup example
 
@@ -467,30 +467,30 @@ import requests
 
 def monitor_spark_applications(instance_crn, engine_id, api_key):
     """Monitor Spark applications on watsonx.data"""
-    
+
     url = f"https://{region}.lakehouse.cloud.ibm.com/lakehouse/api/v3/spark_engines/{engine_id}/applications"
     headers = {
         "Authorization": f"Bearer {api_key}",
         "AuthInstanceId": instance_crn
     }
-    
+
     response = requests.get(url, headers=headers)
     applications = response.json()
-    
+
     # Track metrics
     total_apps = len(applications.get('applications', []))
-    running_apps = sum(1 for app in applications.get('applications', []) 
+    running_apps = sum(1 for app in applications.get('applications', [])
                        if app['state'] == 'RUNNING')
-    failed_apps = sum(1 for app in applications.get('applications', []) 
+    failed_apps = sum(1 for app in applications.get('applications', [])
                        if app['state'] == 'FAILED')
-    
+
     success_rate = ((total_apps - failed_apps) / total_apps * 100) if total_apps > 0 else 0
-    
+
     print(f"Total Applications: {total_apps}")
     print(f"Running: {running_apps}")
     print(f"Failed: {failed_apps}")
     print(f"Success Rate: {success_rate:.2f}%")
-    
+
     return {
         'total': total_apps,
         'running': running_apps,
@@ -507,20 +507,20 @@ def monitor_spark_applications(instance_crn, engine_id, api_key):
 
 | Metric | Description | Target | Alert threshold |
 |---|---|---|---|
-| **Query latency** | Time to execute queries | <10s for simple queries | >30s |
-| **CPU utilization** | Percentage of CPU used | 60–80% | >90% or <20% |
-| **Memory utilization** | Percentage of memory used | 60–80% | >90% |
-| **Data scan rate** | GB scanned per second | >100 MB/s | <50 MB/s |
+| Query latency | Time to run queries | <10s for simple queries | >30s |
+| CPU utilization | Percentage of CPU used | 60–80% | >90% or <20% |
+| Memory utilization | Percentage of memory used | 60–80% | >90% |
+| Data scan rate | GB scanned per second | >100 MB/s | <50 MB/s |
 
 #### Performance monitoring tools
 
-**1. Spark UI**
-- Access via watsonx.data console > **Spark Engine** > **Applications**.
+1. Spark UI
+- Access watsonx.data console > **Spark Engine** > **Applications**.
 - Review stages, tasks, and executors.
 - Analyze query execution plans.
 - Identify bottlenecks.
 
-**2. Query execution plans**
+2. Query execution plans
 
 ```sql
 -- Analyze query execution plan
@@ -539,36 +539,36 @@ GROUP BY customer_id;
 
 | Component | Billing model | Optimization strategy | Potential savings |
 |---|---|---|---|
-| **Spark engine** | Per vCPU-hour | Pause when idle, right-size engines | 40–60% |
-| **Storage** | Per GB-month | Lifecycle policies, compression | 20–30% |
-| **Data transfer** | Per GB egress | Minimize cross-region transfers | 10–20% |
+| Spark engine | Per vCPU-hour | Pause when idling, right-size engines | 40–60% |
+| Storage | Per GB-month | Lifecycle policies, compression | 20–30% |
+| Data transfer | Per GB egress | Minimize cross-region transfers | 10–20% |
 
 #### Cost optimization strategies
 
-**1. Engine management**
+1. Engine management
 
 | Strategy | Implementation | Savings | Complexity |
 |---|---|---|---|
-| **Right-size engines** | Match engine size to workload requirements | 20–30% | Medium |
-| **Schedule engine start and stop** | Start engines only during business hours | 50–70% | Low |
+| Right-size engines | Match engine size to workload requirements | 20–30% | Medium |
+| Schedule engine starts and stops | Start engines only during business hours | 50–70% | Low |
 
-**2. Storage optimization**
-
-| Strategy | Implementation | Savings | Complexity |
-|---|---|---|---|
-| **Use compression** | Enable Snappy or Zstd compression | 20–30% | Low |
-| **Optimize file sizes** | Target 128 MB–1 GB per file | 10–15% | Medium |
-| **Lifecycle policies** | Move cold data to cheaper storage tiers | 30–50% | Low |
-
-**3. Query optimization**
+2. Storage optimization
 
 | Strategy | Implementation | Savings | Complexity |
 |---|---|---|---|
-| **Partition pruning** | Filter on partition columns | 50–90% | Low |
-| **Column pruning** | Select only needed columns | 20–40% | Low |
-| **Predicate pushdown** | Filter early in query | 30–50% | Low |
+| Use compression | Enable Snappy or Zstd compression | 20–30% | Low |
+| Optimize file sizes | Target 128 MB–1 GB per file | 10–15% | Medium |
+| Lifecycle policies | Move cold data to cheaper storage tiers | 30–50% | Low |
 
-**Query optimization example:**
+3. Query optimization
+
+| Strategy | Implementation | Savings | Complexity |
+|---|---|---|---|
+| Partition pruning | Filter on partition columns | 50–90% | Low |
+| Column pruning | Select only needed columns | 20–40% | Low |
+| Predicate pushdown | Filter early in the query | 30–50% | Low |
+
+Query optimization example:
 
 ```python
 # Optimized query with partition and column pruning
@@ -579,13 +579,13 @@ result = spark.read.parquet("s3a://bucket/large_table/") \
 
 #### Cost monitoring setup
 
-**1. IBM Cloud cost dashboard**
+1. IBM Cloud cost dashboard
 - Access IBM Cloud console > **Manage** > **Billing and usage**.
 - Filter by watsonx.data service.
 - Track daily and monthly costs.
 - Set up budget alerts.
 
-**2. Cost allocation tags**
+2. Cost allocation tags
 
 ```bash
 # Tag resources for cost tracking
@@ -603,22 +603,22 @@ curl -X POST \
 
 #### Cost optimization checklist
 
-**Daily:**
+Daily:
 - [ ] Review engine utilization
-- [ ] Verify engines are paused when idle
-- [ ] Check for failed jobs consuming resources
+- [ ] Verify that engines are paused when idle
+- [ ] Check for failed jobs that consume resources
 - [ ] Monitor storage growth
 
-**Weekly:**
+Weekly:
 - [ ] Review cost trends and anomalies
 - [ ] Analyze cost per application/team
 - [ ] Identify optimization opportunities
 - [ ] Right-size engines based on usage
 
-**Monthly:**
+Monthly:
 - [ ] Compare costs against budget
 - [ ] Review cost allocation by tags
-- [ ] Analyze cost vs performance trade-offs
+- [ ] Analyze cost and performance tradeoffs
 - [ ] Update cost optimization strategies
 
 ---
@@ -629,13 +629,13 @@ curl -X POST \
 
 | Metric | Description | Target | Alert threshold |
 |---|---|---|---|
-| **Failed auth attempts** | Number of authentication failures | 0 | >10 per hour |
-| **Unauthorized access** | Access denied errors | 0 | >5 per day |
-| **Audit log gaps** | Missing audit log entries | 0 | Any gap |
+| Failed auth attempts | Number of authentication failures | 0 | >10 per hour |
+| Unauthorized access | Access denied errors | 0 | >5 per day |
+| Audit log gaps | Missing audit log entries | 0 | Any gap |
 
 #### Security monitoring setup
 
-**1. IBM Cloud Activity Tracker**
+1. IBM Cloud Activity Tracker
 - Enable Activity Tracker for watsonx.data.
 - Configure log retention (90+ days recommended).
 - Set up alerts for security events.
@@ -649,22 +649,22 @@ curl -X POST \
 
 #### Planning and assessment (Weeks 1–2)
 
-**Workload assessment:**
+Workload assessment:
 - [ ] Complete inventory of all IBM Analytics Engine instances
 - [ ] Document all Spark applications and dependencies
 - [ ] Catalog all data sources and destinations
 - [ ] Classify workloads by complexity and priority
 - [ ] Establish performance baselines
-- [ ] Identify critical vs non-critical workloads
+- [ ] Identify critical vs noncritical workloads
 
-**Compatibility verification:**
+Compatibility verification:
 - [ ] Verify Spark version compatibility
 - [ ] Review API changes and required updates
 - [ ] Validate data format compatibility
 - [ ] Test custom libraries and dependencies
 - [ ] Review configuration compatibility
 
-**Strategy and planning:**
+Strategy and planning:
 - [ ] Select migration strategy (all-at-once, phased, or parallel run)
 - [ ] Create detailed migration timeline
 - [ ] Define success criteria and KPIs
@@ -672,60 +672,60 @@ curl -X POST \
 - [ ] Allocate resources and assign responsibilities
 - [ ] Obtain stakeholder approvals
 
-**Risk management:**
+Risk management:
 - [ ] Complete risk assessment
 - [ ] Document mitigation strategies
 - [ ] Create risk register
 - [ ] Establish risk monitoring procedures
-- [ ] Test rollback procedures in non-production
+- [ ] Test rollback procedures in nonproduction
 
 ---
 
 #### Environment setup (Weeks 2–3)
 
-**watsonx.data infrastructure:**
+watsonx.data infrastructure:
 - [ ] Provision watsonx.data instance
 - [ ] Create and configure Spark engines
 - [ ] Set up storage buckets and register in watsonx.data
 - [ ] Configure catalogs and schemas
 - [ ] Establish network connectivity
 
-**Authentication and authorization:**
+Authentication and authorization:
 - [ ] Configure IAM policies and service IDs
 - [ ] Set up API keys and tokens
 - [ ] Implement RBAC for catalogs and schemas
 - [ ] Configure storage bucket permissions
 - [ ] Enable audit logging
 
-**Monitoring and logging:**
+Monitoring and logging:
 - [ ] Set up monitoring dashboards
 - [ ] Configure alerting rules
 - [ ] Enable application logging
 - [ ] Set up cost tracking and budgets
 - [ ] Configure Activity Tracker
 
-**Testing environment:**
-- [ ] Create development/test watsonx.data environment
+Testing environment:
+- [ ] Create a test watsonx.data environment
 - [ ] Migrate sample datasets for testing
 - [ ] Deploy test applications
-- [ ] Validate end-to-end functionality
+- [ ] Validate end-to-end functions
 - [ ] Conduct performance testing
 
 ---
 
 #### Team preparation (Weeks 3–4)
 
-**Training and documentation:**
+Training and documentation:
 - [ ] Conduct watsonx.data platform training for all teams
 - [ ] Create operational runbooks
 - [ ] Document migration procedures
 - [ ] Develop troubleshooting guides
 - [ ] Create FAQ and knowledge base
 
-**Communication:**
-- [ ] Establish communication plan
+Communication:
+- [ ] Establish a communication plan
 - [ ] Create stakeholder notification templates
-- [ ] Set up status reporting procedures
+- [ ] Set up a reporting procedure for status updates
 - [ ] Define escalation paths
 - [ ] Schedule regular status meetings
 
@@ -735,26 +735,26 @@ curl -X POST \
 
 #### Phase 1: Pilot migration (Week 4)
 
-**Pilot dataset selection:**
-- [ ] Select 2–3 non-critical datasets for pilot
+Pilot dataset selection:
+- [ ] Select 2–3 noncritical datasets for pilot
 - [ ] Choose simple applications with minimal dependencies
 - [ ] Document pilot scope and objectives
 
-**Pilot execution:**
+Pilot execution:
 - [ ] Migrate pilot datasets to watsonx.data
 - [ ] Register data in watsonx.data catalog
 - [ ] Update pilot applications for watsonx.data
 - [ ] Deploy and test pilot applications
 - [ ] Run comprehensive validation tests
 
-**Pilot validation:**
+Pilot validation:
 - [ ] Verify data integrity (row counts and checksums)
-- [ ] Validate application functionality
+- [ ] Validate application functions
 - [ ] Compare performance against baseline
 - [ ] Review costs and resource utilization
 - [ ] Document lessons learned
 
-**Go/No-go decision:**
+Go or No-go decision:
 - [ ] Review pilot results with stakeholders
 - [ ] Assess readiness for full migration
 - [ ] Address any issues identified in pilot
@@ -764,33 +764,33 @@ curl -X POST \
 
 #### Phase 2: Production migration (Weeks 5–8)
 
-**Pre-migration verification:**
-- [ ] Verify all prerequisites are met
-- [ ] Confirm IBM Analytics Engine environment is stable
+Pre-migration verification:
+- [ ] Verify that all prerequisites are met
+- [ ] Confirm that IBM Analytics Engine environment is stable
 - [ ] Validate watsonx.data environment is ready
 - [ ] Review and test rollback procedures
 - [ ] Notify all stakeholders of migration schedule
 
-**Data migration:**
-- [ ] Execute data migration according to strategy
+Data migration:
+- [ ] Run data migration according to strategy
 - [ ] Register all datasets in watsonx.data catalog
 - [ ] Validate data integrity for each dataset
-- [ ] Maintain IBM Analytics Engine data as fallback
+- [ ] Maintain IBM Analytics Engine data as a fallback
 
-**Application migration:**
+Application migration:
 - [ ] Update application code for watsonx.data APIs
 - [ ] Update configuration files and environment variables
 - [ ] Deploy applications to watsonx.data
 - [ ] Test each application thoroughly
 - [ ] Monitor application logs for errors
 
-**Validation:**
+Validation:
 - [ ] Run end-to-end validation tests
-- [ ] Verify all applications are functioning
+- [ ] Verify that all applications are functioning
 - [ ] Compare performance against baselines
 - [ ] Validate data access and query execution
 
-**Monitoring:**
+Monitoring:
 - [ ] Monitor application success rates
 - [ ] Track performance metrics
 - [ ] Review error logs and alerts
@@ -800,26 +800,26 @@ curl -X POST \
 
 #### Phase 3: Cutover (Week 8)
 
-**Pre-cutover:**
+Pre-cutover:
 - [ ] Complete final validation of all applications
-- [ ] Verify all data is accessible from watsonx.data
-- [ ] Confirm rollback procedures are ready
-- [ ] Notify all stakeholders of cutover schedule
+- [ ] Verify that all data is accessible from watsonx.data
+- [ ] Confirm that rollback procedures are ready
+- [ ] Notify all stakeholders of the cutover schedule
 
-**Cutover execution:**
+Cutover execution:
 - [ ] Stop all IBM Analytics Engine applications (planned downtime)
 - [ ] Perform final data synchronization if needed
 - [ ] Update DNS or load balancers to point to watsonx.data
 - [ ] Start all applications on watsonx.data
-- [ ] Verify application functionality
+- [ ] Verify application functions
 
-**Post-cutover validation:**
+Post-cutover validation:
 - [ ] Run smoke tests on all critical applications
-- [ ] Verify scheduled jobs are running
+- [ ] Verify that scheduled jobs are running
 - [ ] Check data pipelines end-to-end
 - [ ] Monitor performance and errors
 
-**Communication:**
+Communication:
 - [ ] Announce successful cutover to stakeholders
 - [ ] Provide status updates every 2–4 hours
 - [ ] Document any issues and resolutions
@@ -830,21 +830,21 @@ curl -X POST \
 
 #### Stabilization period (Weeks 9–10)
 
-**Monitoring and support:**
+Monitoring and support:
 - [ ] Provide 24/7 support during stabilization
 - [ ] Monitor all applications closely
 - [ ] Track and resolve issues promptly
 - [ ] Collect user feedback
 - [ ] Document common issues and solutions
 
-**Performance optimization:**
+Performance optimization:
 - [ ] Analyze query performance
 - [ ] Optimize slow-running queries
 - [ ] Right-size engine configurations
 - [ ] Collect and refresh table statistics
 - [ ] Implement caching for hot datasets
 
-**Cost optimization:**
+Cost optimization:
 - [ ] Review actual costs vs budget
 - [ ] Optimize storage usage
 - [ ] Configure lifecycle policies
@@ -854,21 +854,21 @@ curl -X POST \
 
 #### Decommissioning (Weeks 11–12)
 
-**IBM Analytics Engine decommissioning planning:**
+IBM Analytics Engine decommissioning planning:
 - [ ] Confirm all workloads migrated successfully
-- [ ] Verify no dependencies on IBM Analytics Engine remain
+- [ ] Verify that no dependencies on IBM Analytics Engine remain
 - [ ] Plan IBM Analytics Engine resource decommissioning
 - [ ] Archive IBM Analytics Engine configurations and logs
 - [ ] Obtain approval for decommissioning
 
-**IBM Analytics Engine decommissioning execution:**
+IBM Analytics Engine decommissioning execution:
 - [ ] Stop all IBM Analytics Engine instances
 - [ ] Archive IBM Analytics Engine data and configurations
 - [ ] Cancel IBM Analytics Engine subscriptions
 - [ ] Update cost allocation
 - [ ] Remove IBM Analytics Engine from monitoring
 
-**Final documentation:**
+Final documentation:
 - [ ] Update all technical documentation
 - [ ] Create operational runbooks for watsonx.data
 - [ ] Document lessons learned
@@ -879,26 +879,26 @@ curl -X POST \
 
 #### Post-migration review (Week 12)
 
-**Success metrics review:**
+Success metrics review:
 - [ ] Compare actual vs planned timeline
-- [ ] Review migration costs vs budget
-- [ ] Assess application performance vs baseline
+- [ ] Review migration costs against budget
+- [ ] Assess application performance against baseline
 - [ ] Evaluate user satisfaction
 - [ ] Measure business impact
 
-**Lessons learned:**
+Lessons learned:
 - [ ] Conduct post-mortem meeting
 - [ ] Document what went well
 - [ ] Identify areas for improvement
 - [ ] Capture best practices
 - [ ] Share learnings with organization
 
-**Continuous improvement:**
-- [ ] Establish ongoing optimization process
+Continuous improvement:
+- [ ] Establish an ongoing optimization process
 - [ ] Schedule regular performance reviews
 - [ ] Implement continuous cost optimization
 - [ ] Plan for future enhancements
-- [ ] Maintain knowledge base
+- [ ] Maintain a knowledge base
 
 ---
 
@@ -908,29 +908,29 @@ Use this scorecard to assess readiness before proceeding:
 
 | Category | Criteria | Status | Score (0–10) |
 |---|---|---|---|
-| **Planning** | Workload assessment complete | ☐ | ___ |
-| **Planning** | Migration strategy selected | ☐ | ___ |
-| **Planning** | Timeline and milestones defined | ☐ | ___ |
-| **Environment** | watsonx.data instance provisioned | ☐ | ___ |
-| **Environment** | Engines configured | ☐ | ___ |
-| **Environment** | Catalogs and storage set up | ☐ | ___ |
-| **Security** | IAM policies configured | ☐ | ___ |
-| **Security** | Access controls tested | ☐ | ___ |
-| **Applications** | Code updated for watsonx.data APIs | ☐ | ___ |
-| **Applications** | Applications tested in dev | ☐ | ___ |
-| **Data** | Data migration strategy defined | ☐ | ___ |
-| **Data** | Validation procedures tested | ☐ | ___ |
-| **Operations** | Monitoring configured | ☐ | ___ |
-| **Operations** | Runbooks created | ☐ | ___ |
-| **Risk** | Risk assessment complete | ☐ | ___ |
-| **Risk** | Rollback procedures tested | ☐ | ___ |
-| **Team** | Training completed | ☐ | ___ |
-| **Team** | Communication plan active | ☐ | ___ |
+| Planning | Workload assessment complete | ☐ | ___ |
+| Planning | Migration strategy selected | ☐ | ___ |
+| Planning | Timeline and milestones defined | ☐ | ___ |
+| Environment | watsonx.data instance provisioned | ☐ | ___ |
+| Environment | Engines are configured | ☐ | ___ |
+| Environment | Catalogs and storage set up | ☐ | ___ |
+| Security | IAM policies are configured | ☐ | ___ |
+| Security | Access controls tested | ☐ | ___ |
+| Applications | Code updated for watsonx.data APIs | ☐ | ___ |
+| Applications | Applications tested in dev | ☐ | ___ |
+| Data | Data migration strategy defined | ☐ | ___ |
+| Data | Validation procedures tested | ☐ | ___ |
+| Operations | Monitoring configured | ☐ | ___ |
+| Operations | Runbooks created | ☐ | ___ |
+| Risk | Risk assessment complete | ☐ | ___ |
+| Risk | Rollback procedures tested | ☐ | ___ |
+| Team | Training completed | ☐ | ___ |
+| Team | Communication plan active | ☐ | ___ |
 
-**Scoring:**
-- **Total score 160–180:** Ready to proceed with migration
-- **Total score 130–159:** Address gaps before proceeding
-- **Total score <130:** Significant preparation needed
+Scoring:
+- Total score 160–180: Ready to proceed with migration
+- Total score 130–159: Address gaps before you proceed
+- Total score <130: Significant preparation is needed
 
 ---
 
@@ -938,36 +938,34 @@ Use this scorecard to assess readiness before proceeding:
 
 Successful migration from IBM Analytics Engine to watsonx.data requires:
 
-**Key success factors:**
-1. **Comprehensive risk management** - Identify, assess, and mitigate risks proactively.
-2. **Well-defined rollback procedures** - Clear triggers and tested procedures for quick recovery.
-3. **Robust monitoring** - Real-time visibility into application health, performance, and costs.
-4. **Cost optimization** - Continuous monitoring and optimization of resource usage.
-5. **Thorough planning** - Detailed checklists and validation at every phase.
+Key success factors:
+1. Comprehensive risk management - Identify, assess, and mitigate risks proactively.
+2. Well-defined rollback procedures - Clear triggers and tested procedures for quick recovery.
+3. Robust monitoring - Real-time visibility into application health, performance, and costs.
+4. Cost optimization - Continuous monitoring and optimization of resource usage.
+5. Thorough planning - Detailed checklists and validation at every phase.
 
-**Migration benefits:**
+Migration benefits:
 - Enhanced data governance through catalog management
 - Improved query performance with metadata optimization
 - Future-ready platform with active development
 - Support for modern table formats (Iceberg, Hudi, and Delta Lake)
 
-**Next steps:**
+Next steps:
 - Complete pre-migration checklist.
-- Test rollback procedures in non-production.
+- Test rollback procedures in nonproduction.
 - Set up monitoring and alerting.
-- Execute pilot migration.
+- Run pilot migration.
 - Proceed with full migration based on pilot results.
 
----
 
-## Additional resources
 
-### IBM documentation
+### IBM Documentation
 - [IBM Analytics Engine getting started](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-getting-started)
-- [watsonx.data overview](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-getting-started)
+- [watsonx.data overview](https://www.ibm.com/docs/en/watsonxdata/saas?topic=overview)
 - [watsonx.data API documentation](https://cloud.ibm.com/apidocs/watsonxdata#intro)
-- [watsonx.data Spark engine](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-spark_overview)
-- [watsonx.data monitoring](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-monitor)
+- [watsonx.data Spark engine](https://www.ibm.com/docs/en/watsonxdata/saas?topic=data-working-spark)
+- [watsonx.data monitoring](https://www.ibm.com/docs/en/watsonxdata/saas?topic=spark-monitoring-debugging)
 
 ### Apache Spark documentation
 - [Spark SQL guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)

@@ -25,9 +25,9 @@ Both IBM Analytics Engine and watsonx.data support the same underlying data sour
 | Data source | IBM Analytics Engine access | watsonx.data access | Migration impact | Documentation |
 |---|---|---|---|---|
 | IBM Cloud Object Storage | Direct S3A | Direct S3A + Catalog | Low - Add catalog registration | [IBM Analytics Engine Cloud Object Storage configuration](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-cos-concepts) |
-| Amazon S3 | Direct S3A | Direct S3A + catalog | Low - Add catalog registration | [watsonx.data storage](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt) |
-| Azure Blob Storage | Direct WASB | Direct WASB + catalog | Low - Add catalog registration | [watsonx.data Azure storage](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt) |
-| HDFS | Direct HDFS | Direct HDFS + Catalog | Medium - Consider migration to object storage | [Spark HDFS](https://spark.apache.org/docs/latest/hadoop-provided.html) |
+| Amazon S3 | Direct S3A | Direct S3A + catalog | Low - Add catalog registration | [watsonx.data storage](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storages-adding-storage) |
+| Azure Blob Storage | Direct WASB | Direct WASB + catalog | Low - Add catalog registration | [watsonx.data Azure storage](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storage-azure-data-lake) |
+| HDFS | Direct HDFS | Direct HDFS + Catalog | Medium - Consider migration to object storage | [Spark HDFS](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storage-hadoop-distributed-file-system-hdfs) |
 | JDBC databases | Direct JDBC | Direct JDBC + Catalog | Low - Connection strings unchanged | [Spark JDBC](https://spark.apache.org/docs/latest/sql-data-sources-jdbc.html) |
 | Kafka | Direct Kafka | Direct Kafka | None - Streaming sources unchanged | [Spark Streaming](https://spark.apache.org/docs/latest/structured-streaming-kafka-integration.html) |
 
@@ -78,7 +78,7 @@ Format documentation:
 Key difference: watsonx.data's catalog-based approach provides centralized metadata management, schema evolution, data lineage tracking, and fine-grained access control that IBM Analytics Engine's direct file access cannot offer.
 
 Access pattern documentation:
-- [watsonx.data catalog management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-catalog_overview)
+- [watsonx.data catalog management](https://www.ibm.com/docs/en/watsonxdata/saas?topic=components-catalogs)
 - [Spark SQL guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)
 
 ## Migration strategies
@@ -119,8 +119,8 @@ Key steps:
 - Validate data access and query performance.
 
 Documentation:
-- [watsonx.data storage registration](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_bucket)
-- [watsonx.data catalog creation](https://cloud.ibm.com/apidocs/watsonxdata#create-catalog)
+- [watsonx.data storage registration](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storages-adding-storage)
+- [watsonx.data catalog creation](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storages-adding-storage)
 
 ### Strategy 2: Copy and migrate
 
@@ -257,7 +257,7 @@ Considerations:
 
 Documentation:
 - [Apache Iceberg documentation](https://iceberg.apache.org/docs/latest/)
-- [watsonx.data Iceberg support](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-iceberg_overview)
+- [watsonx.data Iceberg support](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storages-adding-multiple-apache-iceberg-catalogs-single-storage)
 
 ### Strategy 6: Phased migration
 
@@ -360,7 +360,7 @@ Performance testing approach:
 
 Performance documentation:
 - [Spark performance tuning](https://spark.apache.org/docs/latest/sql-performance-tuning.html)
-- [watsonx.data query optimization](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-spark_overview)
+- [watsonx.data query optimization](https://www.ibm.com/docs/en/watsonxdata/saas?topic=data-working-spark)
 
 ## Performance considerations
 
@@ -424,7 +424,7 @@ Caching strategy:
 
 Documentation:
 - [Spark SQL statistics](https://spark.apache.org/docs/latest/sql-performance-tuning.html#statistics-collection)
-- [watsonx.data catalog optimization](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-catalog_overview)
+- [watsonx.data catalog optimization](https://www.ibm.com/docs/en/watsonxdata/saas?topic=components-catalogs)
 
 ### Query optimization techniques
 
@@ -469,8 +469,8 @@ Cost optimization strategies:
 5. Resource sizing: Right-size engines for workload requirements.
 
 Documentation:
-- [watsonx.data pricing](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-pricing)
-- [Cost optimization guide](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-cost_optimization)
+- [watsonx.data pricing](https://www.ibm.com/docs/en/watsonxdata/saas?topic=plans-billing-details-watsonxdata-as-service)
+
 
 ## Migration checklist
 
@@ -688,10 +688,10 @@ Next steps:
 ### IBM Documentation
 - [IBM Analytics Engine getting started](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-getting-started)
 - [IBM Analytics Engine data sources](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-cos-concepts)
-- [watsonx.data overview](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-getting-started)
-- [watsonx.data storage management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_mgmt)
+- [watsonx.data overview](https://www.ibm.com/docs/en/watsonxdata/saas?topic=overview)
+- [watsonx.data storage management](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storages-adding-storage)
 - [watsonx.data catalog API](https://cloud.ibm.com/apidocs/watsonxdata#list-catalogs)
-- [watsonx.data Spark engine](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-spark_overview)
+- [watsonx.data Spark engine](https://www.ibm.com/docs/en/watsonxdata/saas?topic=data-working-spark)
 
 ### Apache Spark documentation
 - [Spark SQL guide](https://spark.apache.org/docs/latest/sql-programming-guide.html)

@@ -383,7 +383,7 @@ curl -X POST \
 
 
 For listing, getting details, updating, and deleting library sets in watsonx.data, see:
-- [watsonx.data library set management documentation](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-use-lib-set-1)
+- [watsonx.data library set management documentation](https://www.ibm.com/docs/en/watsonxdata/saas?topic=application-creating-library-set)
 - [watsonx.data library set API reference](https://cloud.ibm.com/apidocs/watsonxdata#create-spark-engine-library-set)
 
 ## Configuration updates
@@ -540,6 +540,6 @@ Adaptive execution:
 ## Reference links
 
 - [Apache Spark documentation](https://spark.apache.org/docs/latest/)
-- [watsonx.data Spark documentation](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-spark_emr)
+- [watsonx.data Spark documentation](https://www.ibm.com/docs/en/watsonxdata/saas?topic=data-working-spark)
 - [watsonx.data API reference](https://cloud.ibm.com/apidocs/watsonxdata)
 - [IBM Analytics Engine API reference](https://cloud.ibm.com/apidocs/ibm-analytics-engine-v3)
