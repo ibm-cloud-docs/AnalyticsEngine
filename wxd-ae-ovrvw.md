@@ -38,8 +38,6 @@ watsonx.data is a next-generation data lakehouse platform that offers:
 - Separation of compute and storage
 - Open formats and interoperability (Iceberg, Hudi, and Delta Lake)
 
-### Key differences
-
 | Area | IBM Analytics Engine | watsonx.data |
 |---|---|---|
 | Execution model | Persistent Spark clusters | Elastic, engine-based execution |

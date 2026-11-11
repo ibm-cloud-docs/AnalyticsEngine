@@ -2,17 +2,17 @@
 
 ## Overview
 
-Both IBM Analytics Engine and watsonx.data use **IBM Cloud IAM (Identity and Access Management)** for authentication and authorization through role-based access control (RBAC). However, the two platforms differ in how they implement authentication and manage authorization.
+Both IBM Analytics Engine and watsonx.data use IBM Cloud IAM (Identity and Access Management) for authentication and authorization through role-based access control (RBAC). However, the two platforms differ in how they implement authentication and manage authorization.
 
 ### Key differences at a glance
 
 | Aspect | IBM Analytics Engine | watsonx.data |
 |---|---|---|
-| **Authentication method** | IAM Bearer token | IAM Bearer token and instance CRN |
-| **Required headers** | `Authorization` only | `Authorization` and `AuthInstanceId` |
-| **Instance identifier** | Instance ID (UUID) in URL | Instance CRN in header |
-| **Authorization scope** | Instance-level | Instance + engine + catalog-level |
-| **Data governance** | Basic | Integrated catalog-based access control |
+| Authentication method | IAM Bearer token | IAM Bearer token and instance CRN |
+| Required headers | `Authorization` only | `Authorization` and `AuthInstanceId` |
+| Instance identifier | Instance ID (UUID) in URL | Instance CRN in header |
+| Authorization scope | Instance-level | Instance + engine + catalog-level |
+| Data governance | Basic | Integrated catalog-based access control |
 
 ## IAM integration
 
@@ -20,31 +20,31 @@ Both IBM Analytics Engine and watsonx.data use **IBM Cloud IAM (Identity and Acc
 
 Both platforms follow the same core IBM Cloud IAM authentication flow:
 
-1. **Obtain an IBM Cloud API key**
+1. Obtain an IBM Cloud API key
    - Create an API key from the IBM Cloud console or CLI (see [Creating an API key](https://cloud.ibm.com/docs/account?topic=account-userapikey&interface=ui#create_user_key) for detailed steps).
    - Can be a user API key or Service ID API key.
 
-2. **Exchange the API key for an IAM access token**
+2. Exchange the API key for an IAM access token
    - Call the IBM Cloud IAM token endpoint.
    - Token is valid for 1 hour.
 
-3. **Use the access token in API requests**
+3. Use the access token in API requests
    - Include the token in the `Authorization` header.
    - watsonx.data requires an additional `AuthInstanceId` header.
 
 ### IAM components
 
-**Users and Service IDs:**
-- **Users**: Individual IBM Cloud account users.
-- **Service IDs**: Non-human identities for applications and services.
+Users and Service IDs:
+- Users: Individual IBM Cloud account users.
+- Service IDs: Non-human identities for applications and services.
 - Both can have API keys and access policies.
 
-**Access policies:**
+Access policies:
 - Define what actions users or Service IDs can perform.
 - Combine platform roles and service roles.
 - Scoped to specific resources or resource groups.
 
-**Access groups:**
+Access groups:
 - Collections of users and Service IDs.
 - Simplify permission management.
 - Policies applied at the group level.
@@ -62,15 +62,15 @@ For detailed token generation examples, see:
 - [watsonx.data authentication guide](https://cloud.ibm.com/apidocs/watsonxdata#authentication)
 - [IBM Analytics Engine authentication documentation](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-retrieve-iam-token)
 
-**Key points:**
+Key points:
 - IAM tokens are obtained by exchanging an API key for an access token.
 - Tokens are valid for 1 hour (3600 seconds).
 - Both user API keys and Service ID API keys can be used.
 - IBM Cloud SDKs provide automatic token management.
 
-**Key differences:**
-- **IBM Analytics Engine**: Requires only the `Authorization: Bearer {IAM_TOKEN}` header.
-- **watsonx.data**: Requires both `Authorization: Bearer {IAM_TOKEN}` and `AuthInstanceId: {INSTANCE_CRN}` headers.
+Key differences:
+- IBM Analytics Engine: Requires only the `Authorization: Bearer {IAM_TOKEN}` header.
+- watsonx.data: Requires both `Authorization: Bearer {IAM_TOKEN}` and `AuthInstanceId: {INSTANCE_CRN}` headers.
 
 ## Role-based access control
 
@@ -84,10 +84,10 @@ Control access to IBM Cloud platform resources:
 
 | Role | Permissions | Use case |
 |---|---|---|
-| **Viewer** | View instances and resources | Read-only access to instance details |
-| **Operator** | View and perform platform actions | Start and stop instances, view configurations |
-| **Editor** | Create, delete, edit, and view resources | Manage instance lifecycle |
-| **Administrator** | All platform actions including access management | Full control including user management |
+| Viewer | View instances and resources | Read-only access to instance details |
+| Operator | View and perform platform actions | Start and stop instances, view configurations |
+| Editor | Create, delete, edit, and view resources | Manage instance lifecycle |
+| Administrator | All platform actions including access management | Full control including user management |
 
 #### Service roles
 
@@ -95,9 +95,9 @@ Control access to service-specific operations:
 
 | Role | Permissions | Use case |
 |---|---|---|
-| **Reader** | Read-only access to service resources | View applications, logs, and configurations |
-| **Writer** | Read and write access to service resources | Submit and manage Spark applications |
-| **Manager** | Full access including user management | Full service control and administration |
+| Reader | Read-only access to service resources | View applications, logs, and configurations |
+| Writer | Read and write access to service resources | Submit and manage Spark applications |
+| Manager | Full access including user management | Full service control and administration |
 
 For role details, see [IBM Cloud IAM roles](https://cloud.ibm.com/docs/account?topic=account-userroles).
 
@@ -151,11 +151,11 @@ For watsonx.data access control, see [watsonx.data access management](https://cl
 
 | Aspect | IBM Analytics Engine | watsonx.data |
 |---|---|---|
-| **Resource scope** | Instance-level only | Instance + engine + catalog-level |
-| **Granularity** | Coarse-grained | Fine-grained with multiple resource types |
-| **Catalog access** | Not applicable | Catalog permissions required for managed tables |
-| **Multi-engine support** | Single instance | Multiple engines with separate permissions |
-| **Data governance** | Basic file-level | Catalog-based with table and schema-level control |
+| Resource scope | Instance-level only | Instance + engine + catalog-level |
+| Granularity | Coarse-grained | Fine-grained with multiple resource types |
+| Catalog access | Not applicable | Catalog permissions required for managed tables |
+| Multi-engine support | Single instance | Multiple engines with separate permissions |
+| Data governance | Basic file-level | Catalog-based with table and schema-level control |
 
 ### Granting access in watsonx.data
 
@@ -197,7 +197,7 @@ ibmcloud iam access-group-policy-create spark-developers \
 ibmcloud iam access-group-users spark-developers
 ```
 
-**Benefits of access groups:**
+Benefits of access groups:
 - Manage permissions for multiple users at once.
 - Ensure consistent access across team members.
 - Enable easier onboarding and offboarding.
@@ -294,7 +294,7 @@ ibmcloud iam service-policy-create spark-automation \
 export IBM_API_KEY="service-id-api-key"
 ```
 
-**Service ID best practices:**
+Service ID best practices:
 - Create separate Service IDs for different applications.
 - Use descriptive names and descriptions.
 - Rotate API keys regularly.

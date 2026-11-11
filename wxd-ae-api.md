@@ -4,7 +4,7 @@ The watsonx.data Spark engine API documentation is designed to help you understa
 
 The topic includes comparison tables and migration notes to help you transition smoothly. For complete IBM Analytics Engine API documentation, see the [IBM Analytics Engine API reference](https://cloud.ibm.com/apidocs/ibm-analytics-engine-v3) and [IBM Analytics Engine documentation](https://cloud.ibm.com/docs/AnalyticsEngine).
 
-**Primary documentation:**
+Primary documentation:
 - [watsonx.data API reference](https://cloud.ibm.com/apidocs/watsonxdata)
 - [watsonx.data documentation](https://www.ibm.com/docs/en/watsonxdata/saas?topic=overview)
 
@@ -30,7 +30,7 @@ watsonx.data uses IBM Cloud IAM for authentication with an extra instance identi
 |---|---|---|
 | Base URL | `https://{region}.lakehouse.cloud.ibm.com` | `https://api.{region}.ae.cloud.ibm.com` |
 | API path | `/lakehouse/api/v3/spark_engines/{engine_id}` | `/v3/analytics_engines/{instance_id}` |
-| Resource naming| "engine" terminology | "instance" terminology |
+| Resource naming | "engine" terminology | "instance" terminology |
 | Instance identifier | In URL path + `AuthInstanceId` header | In URL path only |
 
 When you migrate from IBM Analytics Engine to watsonx.data, update your authentication workflow to pass the AuthInstanceId header and instance CRN along with the IAM Bearer token. See [IBM Analytics Engine authentication docs](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-retrieve-iam-token-serverless).
@@ -71,8 +71,8 @@ watsonx.data requires two authentication headers for all API requests:
 
 | Header | Value | Purpose | Where to find |
 |---|---|---|---|
-| **Authorization** | `Bearer <IAM_ACCESS_TOKEN>` | IAM authentication token | `access_token` attribute found in IAM API response |
-| **AuthInstanceId** | `<INSTANCE_CRN>` | watsonx.data instance identifier | IBM Cloud console under instance details |
+| Authorization | `Bearer <IAM_ACCESS_TOKEN>` | IAM authentication token | `access_token` attribute found in IAM API response |
+| AuthInstanceId | `<INSTANCE_CRN>` | watsonx.data instance identifier | IBM Cloud console under instance details |
 
 IBM Analytics Engine comparison: IBM Analytics Engine requires only the `Authorization` header. For more information, see [IBM Analytics Engine API reference](https://cloud.ibm.com/apidocs/ibm-analytics-engine-v3#authentication).
 
@@ -97,24 +97,24 @@ curl -X GET \
   -H "Content-Type: application/json"
 ```
 
-**Regional Endpoints (Examples):**
+Regional endpoints (examples):
 
 | Region | Endpoint |
-|--------|----------|
-| **US South** | `https://us-south.lakehouse.cloud.ibm.com/lakehouse/api/v3` |
-| **US East** | `https://us-east.lakehouse.cloud.ibm.com/lakehouse/api/v3` |
-| **EU Germany** | `https://eu-de.lakehouse.cloud.ibm.com/lakehouse/api/v3` |
+|---|---|
+| US South | `https://us-south.lakehouse.cloud.ibm.com/lakehouse/api/v3` |
+| US East | `https://us-east.lakehouse.cloud.ibm.com/lakehouse/api/v3` |
+| EU Germany | `https://eu-de.lakehouse.cloud.ibm.com/lakehouse/api/v3` |
 
-**Important Notes:**
+Important notes:
 - Always use the region where your watsonx.data instance is deployed
 - The `AuthInstanceId` must be the full CRN of your watsonx.data instance
 
 
-**Documentation:**
+Documentation:
 - [watsonx.data API Reference](https://cloud.ibm.com/apidocs/watsonxdata)
 - [watsonx.data Regions and Endpoints](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_wxd#reg_cld)
 
-**For IBM Analytics Engine Customers:**
+For IBM Analytics Engine customers:
 - IBM Analytics Engine authentication example: [IBM Analytics Engine API Reference](https://cloud.ibm.com/apidocs/ibm-analytics-engine-v3#authentication)
 
 ---
@@ -123,7 +123,7 @@ curl -X GET \
 
 The following section covers the core APIs for managing Spark engines in watsonx.data, including creation, configuration, lifecycle operations, and monitoring.
 
-**Key differences from IBM Analytics Engine:**
+Key differences from IBM Analytics Engine:
 - watsonx.data uses `/lakehouse/api/v3` base path vs IBM Analytics Engine's `/v3/analytics_engines`.
 - watsonx.data requires `AuthInstanceId` header for all requests.
 - watsonx.data uses "engine" terminology vs IBM Analytics Engine's "instance" terminology.
@@ -134,25 +134,25 @@ The following section covers the core APIs for managing Spark engines in watsonx
 
 #### Create Spark engine
 
-The watsonx.data Spark engine can be created through both the UI and API. It allows you to provision a new Spark engine with customizable configuration, catalog associations, and resource allocation.
+The watsonx.data Spark engine can be created through both the UI and API. You can provision a new Spark engine with customizable configuration, catalog associations, and resource allocation.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
-1. Navigate to your watsonx.data instance in IBM Cloud
+1. Access watsonx.data instance in IBM Cloud
 2. Go to **Infrastructure Manager** > **Engines**
 3. Click **Create engine** > **Spark**
 4. Configure the engine:
-   - **Display name**: Enter a unique name
-   - **Description**: Optional description
-   - **Spark version**: Select version (for example, 4.0, 3.5)
-   - **Associated catalogs**: Select catalogs to connect
-   - **Storage**: Configure engine home storage
-   - **Resource allocation**: Set node type and count
+   - Display name: Enter a unique name
+   - Description: Optional description
+   - Spark version: Select version (for example, 4.0, 3.5)
+   - Associated catalogs: Select catalogs to connect
+   - Storage: Configure engine home storage
+   - Resource allocation: Set node type and count
 5. Click **Create** to provision the engine
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Create Spark Engine API:**
+watsonx.data - Create Spark Engine API:
 
 ```bash
 curl -X POST \
@@ -187,7 +187,7 @@ curl -X POST \
   }'
 ```
 
-**Key Parameters:**
+Key parameters:
 - `display_name` (required): Human-readable name for the engine
 - `origin` (required): Set to "native" for watsonx.data managed engines
 - `type` (required): Set to "spark" for Spark engines
@@ -212,30 +212,30 @@ Response (202 Accepted):
 }
 ```
 
-**Documentation:**
+Documentation:
 - [watsonx.data Create Spark Engine API](https://cloud.ibm.com/apidocs/watsonxdata#create-spark-engine)
 
 
-> **IBM Analytics Engine Comparison:** See [IBM Analytics Engine Create Instance](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-provisioning-serverless) for comparison.
+> IBM Analytics Engine comparison: See [IBM Analytics Engine Create Instance](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-provisioning-serverless) for comparison.
 
 #### Get Spark engine details
 
 Retrieve detailed information about a specific Spark engine through the UI or API.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Infrastructure Manager** > **Engines**
 2. Click the engine name to view details
-3. View engine information including:
+3. View the following information related to the engine:
    - Status and health
    - Configuration settings
    - Associated catalogs
    - Resource utilization
    - Recent applications
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Get Spark Engine API:**
+watsonx.data - Get Spark Engine API:
 
 ```bash
 curl -X GET \
@@ -263,10 +263,10 @@ Response:
 }
 ```
 
-**Response Fields:**
+Response fields:
 - `id`: Unique engine identifier
 - `display_name`: Human-readable engine name
-- `status`: Current engine state (running, stopped, provisioning, and so on)
+- `status`: Current engine state
 - `type`: Engine type (spark)
 - `origin`: Engine origin (native, external)
 - `actions`: Available actions for the current user
@@ -275,16 +275,16 @@ Response:
 - `created_at`: Creation timestamp
 - `created_by`: Creator user identifier
 
-**Documentation:**
+Documentation:
 - [watsonx.data Get Spark Engine API](https://cloud.ibm.com/apidocs/watsonxdata#get-spark-engine)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine returns instance details with project association. See [IBM Analytics Engine Get Instance](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-retrieve-instance-details) for comparison.
+> IBM Analytics Engine comparison: IBM Analytics Engine returns instance details with project association. See [IBM Analytics Engine Get Instance](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-retrieve-instance-details) for comparison.
 
 #### List Spark engines
 
-View all Spark engines in your watsonx.data instance through the UI or retrieve them programmatically via the API.
+View all Spark engines in your watsonx.data instance through the UI or retrieve them programmatically uisng the API.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Infrastructure Manager** > **Engines**
 2. View the list of all engines with:
@@ -293,9 +293,9 @@ View all Spark engines in your watsonx.data instance through the UI or retrieve 
    - Associated catalogs
    - Actions menu for management
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - List All Spark Engines API:**
+watsonx.data - List All Spark Engines API:
 
 ```bash
 curl -X GET \
@@ -329,23 +329,23 @@ Response:
 }
 ```
 
-**Query Parameters:**
+Query parameters:
 - Filter by status, type, or other attributes as needed
 - Results include summary information for each engine
 
-**Documentation:**
+Documentation:
 - [watsonx.data List Spark Engines API](https://cloud.ibm.com/apidocs/watsonxdata#list-spark-engines)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine lists instances by project. See [IBM Analytics Engine List Instances](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-retrieve-instance-details) for comparison.
+> IBM Analytics Engine comparison: IBM Analytics Engine lists instances by project. See [IBM Analytics Engine List Instances](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-retrieve-instance-details) for comparison.
 
 #### Update engine configuration
 
 Update Spark engine configuration through the UI or API to modify settings, resource limits, and associated catalogs.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Infrastructure Manager** > **Engines**
-2. Click on the engine name
+2. Click the engine name
 3. Click **Edit**
 4. Update the required settings:
    - Display name and description
@@ -355,9 +355,9 @@ Update Spark engine configuration through the UI or API to modify settings, reso
    - Manage associated catalogs
 5. Click **Save** to apply changes
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Update Spark Engine API:**
+watsonx.data - Update Spark Engine API:
 
 ```bash
 curl -X PATCH \
@@ -384,26 +384,26 @@ curl -X PATCH \
 
 ```
 
-**Documentation:**
+Documentation:
 - [watsonx.data Update Spark Engine API](https://cloud.ibm.com/apidocs/watsonxdata#update-spark-engine)
 
-> **IBM Analytics Engine Comparison:** See [Managing serverless instances by using the IBM Cloud console](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-manage-serverless-console) for comparison.
+> IBM Analytics Engine comparison: See [Managing serverless instances by using the IBM Cloud console](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-manage-serverless-console) for comparison.
 
 #### Delete Spark engine
 
 Delete a Spark engine through the UI or API. This operation is irreversible.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Infrastructure Manager** > **Engines**
-2. Click on the engine name or select it from the list
+2. Click the engine name or select it from the list
 3. Click **Delete** or select **Delete** from the actions menu
 4. Confirm the deletion when prompted
-5. The engine will be removed from the instance
+5. The engine is removed from the instance
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Delete Spark Engine API:**
+watsonx.data - Delete Spark Engine API:
 
 ```bash
 curl -X DELETE \
@@ -415,21 +415,21 @@ curl -X DELETE \
 
 Response: 204 No Content
 
-**Documentation:**
+Documentation:
 - [watsonx.data Delete Spark Engine API](https://cloud.ibm.com/apidocs/watsonxdata#delete-spark-engine)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine deletes entire instances. See [Managing serverless instances by using the IBM Cloud console](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-manage-serverless-console) for comparison on how to delete an instance by using IBM Cloud Resource List.
+> IBM Analytics Engine comparison: IBM Analytics Engine deletes entire instances. See [Managing serverless instances by using the IBM Cloud console](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-manage-serverless-console) for comparison on how to delete an instance by using IBM Cloud Resource List.
 
 
-### 2.2 Engine Lifecycle Management
+### Engine lifecycle management
 
 watsonx.data provides advanced lifecycle management capabilities for Spark engines, including pause, resume, and scaling operations.
 
-#### 2.2.1 Pause Engine (SaaS Only)
+#### Pause engine (SaaS only)
 
-Pause a running Spark engine to save costs while preserving configuration.
+Pause a running Spark engine to save costs and to retain the configuration.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Infrastructure Manager** > **Engines**
 2. Select the running engine
@@ -437,9 +437,9 @@ Pause a running Spark engine to save costs while preserving configuration.
 4. Confirm the pause operation
 5. Engine status changes to "paused"
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Pause Engine API:**
+watsonx.data - Pause Engine API:
 
 ```bash
 curl -X POST \
@@ -463,25 +463,25 @@ Response:
 }
 ```
 
-**Documentation:**
+Documentation:
 - [watsonx.data Pause Engine API](https://cloud.ibm.com/apidocs/watsonxdata#pause-spark-engine)
 
-> **Note:** IBM Analytics Engine does not have an equivalent pause/resume capability.
+> Note: IBM Analytics Engine does not have an equivalent pause or resume capability.
 
 #### Resume engine
 
-Resume a paused Spark engine to restore it to running state.
+Resume a paused Spark engine to restore it to a running state.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Infrastructure Manager** > **Engines**
 2. Select the paused engine
 3. Click **Resume** from the actions menu
-4. The engine restarts and return to running state
+4. The engine restarts and returns to running state
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Resume Engine API:**
+watsonx.data - Resume Engine API:
 
 ```bash
 curl -X POST \
@@ -499,14 +499,14 @@ Response:
 }
 ```
 
-**Documentation:**
+Documentation:
 - [watsonx.data Resume Engine API](https://cloud.ibm.com/apidocs/watsonxdata#resume-spark-engine)
 
 #### Scale engine
 
 Dynamically scale the number of nodes in a Spark engine.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Infrastructure Manager** > **Engines**
 2. Select the engine to scale
@@ -514,9 +514,9 @@ Dynamically scale the number of nodes in a Spark engine.
 4. Specify the target number of nodes
 5. Click **Apply** to initiate scaling
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Scale Engine API:**
+watsonx.data - Scale Engine API:
 
 ```bash
 curl -X POST \
@@ -538,16 +538,16 @@ Response (202 Accepted):
 ```
 
 
-**Documentation:**
+Documentation:
 - [watsonx.data Scale Engine API](https://cloud.ibm.com/apidocs/watsonxdata#scale-spark-engine)
 
-> **Note:** Scaling is available only in SaaS deployments. IBM Analytics Engine uses template-based sizing instead.
+> Note: Scaling is available only in SaaS deployments. IBM Analytics Engine uses template-based sizing instead.
 
 ---
 
 ## Spark application management APIs
 
-This section covers the complete lifecycle of Spark applications in watsonx.data, including submission, monitoring, and management.
+The following section covers the complete lifecycle of Spark applications in watsonx.data, including submission, monitoring, and management.
 
 ### Application management
 
@@ -555,25 +555,25 @@ This section covers the complete lifecycle of Spark applications in watsonx.data
 
 Submit Spark applications (batch jobs or interactive sessions) to a watsonx.data Spark engine.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Query workspace** or **Infrastructure Manager** > **Engines**
 2. Select your Spark engine
 3. Click **Submit application** or **Run Spark job**
 4. Configure the application:
-   - **Application file**: Upload or specify a path to a JAR/Python file
-   - **Main class**: For Java/Scala applications
-   - **Arguments**: Application arguments
-   - **Spark configuration**: Override default settings
+   - Application file: Upload or specify a path to a JAR/Python file
+   - Main class: For Java/Scala applications
+   - Arguments: Application arguments
+   - Spark configuration: Override default settings
 5. Click **Submit** to run the application
 
-**Method 2: Using the watsonx.data VSCode Extension**
+Method 2: Using the watsonx.data VS Code extension
 
-The watsonx.data VSCode extension provides an integrated development experience for submitting and managing Spark applications directly from your IDE. For detailed instructions on installing and by using the extension, refer to the [watsonx.data VSCode Extension documentation](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-ide_integration).
+The watsonx.data VS Code extension provides an integrated development experience for submitting and managing Spark applications directly from your IDE. For detailed instructions on installing and by using the extension, refer to the [watsonx.data VS Code extension documentation](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-ide_integration).
 
-**Method 3: Using the API**
+Method 3: Using the API
 
-**watsonx.data - Submit Application API:**
+watsonx.data - Submit Application API:
 
 ```bash
 curl -X POST \
@@ -597,7 +597,6 @@ curl -X POST \
     }
 }'
 
-
 ```
 
 Response (201 Created):
@@ -606,17 +605,17 @@ Response (201 Created):
 ```
 
 
-**Documentation:**
+Documentation:
 - [watsonx.data Submit Application API](https://cloud.ibm.com/apidocs/watsonxdata#create-spark-engine-application)
 - [Managing custom configurations and environment variables](https://www.ibm.com/docs/en/watsonxdata/standard/2.3.x?topic=spark-managing-custom-configurations-environment-variables)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine uses template-based engine configuration. See [IBM Analytics Engine Submit Application](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-app-rest-api) for comparison.
+> IBM Analytics Engine comparison: IBM Analytics Engine uses template-based engine configuration. See [IBM Analytics Engine Submit Application](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-app-rest-api) for comparison.
 
 #### List applications
 
 List all Spark applications for a specific engine with optional filtering.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to **Query workspace** or **Infrastructure Manager** > **Engines**
 2. Select your Spark engine
@@ -627,9 +626,9 @@ List all Spark applications for a specific engine with optional filtering.
    - Submission and execution times
    - Resource usage
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - List Applications API:**
+watsonx.data - List Applications API:
 
 ```bash
 curl -X GET \
@@ -661,22 +660,22 @@ Response:
 }
 ```
 
-**Query Parameters:**
+Query parameters:
 - `state`: Filter by application state (accepted, running, finished, failed, stopped)
 - `start_time_from`: Filter by start time (ISO 8601 format)
 - `start_time_to`: Filter by end time (ISO 8601 format)
 - `limit`: Maximum number of results (default: 100)
 
-**Documentation:**
+Documentation:
 - [watsonx.data List Applications API](https://cloud.ibm.com/apidocs/watsonxdata#list-spark-engine-applications)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine lists all applications for an instance. See [IBM Analytics Engine List Applications](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-app-rest-api) for comparison.
+> IBM Analytics Engine comparison: IBM Analytics Engine lists all applications for an instance. See [IBM Analytics Engine List Applications](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-app-rest-api) for comparison.
 
 #### Get application details
 
 Retrieve detailed information about a specific Spark application.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to the **Applications** tab in your Spark engine
 2. Click an application name
@@ -687,9 +686,9 @@ Retrieve detailed information about a specific Spark application.
    - Logs and output
    - Configuration details
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Get Application Details API:**
+watsonx.data - Get Application Details API:
 
 ```bash
 curl -X GET \
@@ -716,7 +715,7 @@ Response:
 }
 ```
 
-**Response Fields:**
+Response fields:
 - `id`: Application identifier
 - `state`: Current state (accepted, running, finished, failed, stopped)
 - `submission_time`: When the application was submitted
@@ -724,27 +723,27 @@ Response:
 - `end_time`: When execution is completed (if finished)
 - `spark_application_id`: Spark's internal application ID
 - `application_details`: Configuration and parameters
-- `runtime`: Runtime information including Spark version
+- `runtime`: Runtime information, including Spark version
 
-**Documentation:**
+Documentation:
 - [watsonx.data Get Application API](https://cloud.ibm.com/apidocs/watsonxdata#get-spark-engine-application)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine provides similar application status information. See [IBM Analytics Engine Get Application Status](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-app-rest-api) for comparison.
+> IBM Analytics Engine comparison: IBM Analytics Engine provides similar application status information. See [IBM Analytics Engine Get Application Status](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-app-rest-api) for comparison.
 
-#### Stop or delete application
+#### Stop or delete the application
 
 Stop a running application or delete application records.
 
-**Method 1: Using the watsonx.data UI**
+Method 1: Using the watsonx.data console
 
 1. Navigate to the **Applications** tab
 2. Select the application to stop
 3. Click **Stop** or **Delete** from the actions menu
 4. Confirm the operation
 
-**Method 2: Using the API**
+Method 2: Using the API
 
-**watsonx.data - Delete Application API:**
+watsonx.data - Delete Application API:
 
 ```bash
 curl -X DELETE \
@@ -756,38 +755,38 @@ curl -X DELETE \
 
 Response: 204 No Content
 
-**Documentation:**
+Documentation:
 - [watsonx.data Delete Application API](https://cloud.ibm.com/apidocs/watsonxdata#delete-spark-engine-application)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine deletes all applications for an instance. watsonx.data deletes individual applications. See [IBM Analytics Engine Delete Application](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-app-rest-api) for comparison.
+> IBM Analytics Engine comparison: IBM Analytics Engine deletes all applications for an instance. watsonx.data deletes individual applications. See [IBM Analytics Engine Delete Application](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-app-rest-api) for comparison.
 
 ### Livy batch interface
 
-watsonx.data Spark engines provide a Livy-compatible batch interface for submitting Spark applications. This interface offers backward compatibility with Apache Livy and IBM Analytics Engine Livy implementations, making migration easier for existing Livy-based workflows.
+watsonx.data Spark engines provide a Livy-compatible batch interface for submitting Spark applications. The interface offers compatibility with an earlier version with Apache Livy and IBM Analytics Engine Livy implementations, making migration easier for existing Livy-based workflows.
 
 #### Livy interface overview
 
-The Livy batch interface in watsonx.data allows you to submit Spark applications using a simplified payload structure similar to Apache Livy. This is useful for:
+The Livy batch interface in watsonx.data allows you to submit Spark applications by using a simplified payload structure similar to Apache Livy. This is useful for:
 
-- **IBM Analytics Engine Migration**: Migrate existing IBM Analytics Engine Livy-based applications with minimal changes
-- **Legacy Compatibility**: Support existing tools and workflows that use Livy APIs
-- **Simplified Submission**: Use a more concise payload format for common use cases
-- **Tool Integration**: Integrate with third-party tools that expect Livy-style APIs
+- IBM Analytics Engine migration: Migrate existing IBM Analytics Engine Livy-based applications with minimal changes
+- Legacy compatibility: Support existing tools and workflows that use Livy APIs
+- Simplified submission: Use a more concise payload format for common use cases
+- Tool integration: Integrate with third-party tools that expect Livy-style APIs
 
-**Key Differences from IBM Analytics Engine:**
+Key differences from IBM Analytics Engine:
 
 | Aspect | IBM Analytics Engine Livy | watsonx.data Livy |
-|--------|----------|-------------------|
-| **Endpoint Pattern** | `/v3/analytics_engines/{instance_id}/livy/batches` | `/lakehouse/api/v3/spark_engines/{engine_id}/livy/batches` |
-| **Authentication** | Bearer token only | Bearer token + `AuthInstanceId` header |
-| **Resource Model** | Instance-based (one Spark cluster) | Engine-based (multiple engines per instance) |
-| **Scaling** | Limited autoscaling | Dynamic scaling with pause/resume |
-| **API Version** | v3 | v3 |
-| **Response Format** | Livy-compatible | Livy-compatible with extensions |
+|---|---|---|
+| Endpoint pattern | `/v3/analytics_engines/{instance_id}/livy/batches` | `/lakehouse/api/v3/spark_engines/{engine_id}/livy/batches` |
+| Authentication | Bearer token only | Bearer token + `AuthInstanceId` header |
+| Resource model | Instance-based (one Spark cluster) | Engine-based (multiple engines per instance) |
+| Scaling | Limited autoscaling | Dynamic scaling with pause or resume |
+| API version | v3 | v3 |
+| Response format | Livy-compatible | Livy-compatible with extensions |
 
 #### Livy batch endpoint
 
-**watsonx.data Livy Batch Endpoint:**
+watsonx.data Livy batch endpoint:
 
 ```
 POST https://{region}.lakehouse.cloud.ibm.com/lakehouse/api/v3/spark_engines/{engine_id}/livy/batches
@@ -796,7 +795,7 @@ GET  https://{region}.lakehouse.cloud.ibm.com/lakehouse/api/v3/spark_engines/{en
 DELETE https://{region}.lakehouse.cloud.ibm.com/lakehouse/api/v3/spark_engines/{engine_id}/livy/batches/{batch_id}
 ```
 
-**IBM Analytics Engine Livy Batch Endpoint (for comparison):**
+IBM Analytics Engine Livy batch endpoint (for comparison):
 
 ```
 POST https://api.{region}.ae.cloud.ibm.com/v3/analytics_engines/{instance_id}/livy/batches
@@ -807,7 +806,7 @@ DELETE https://api.{region}.ae.cloud.ibm.com/v3/analytics_engines/{instance_id}/
 
 #### Livy payload structure
 
-**Minimal Livy Payload Example:**
+Minimal Livy payload example:
 
 ```json
 {
@@ -816,7 +815,7 @@ DELETE https://api.{region}.ae.cloud.ibm.com/v3/analytics_engines/{instance_id}/
 }
 ```
 
-**Full Livy Payload Example:**
+Full Livy payload example:
 
 ```json
 {
@@ -839,21 +838,21 @@ DELETE https://api.{region}.ae.cloud.ibm.com/v3/analytics_engines/{instance_id}/
 #### Livy payload parameters
 
 | Parameter | Type | Required | Description |
-|-----------|------|----------|-------------|
-| `file` | string | **Yes** | Path to the application file (JAR, Python, or R script). Can be local path or COS path (cos://bucket/path) |
+|---|---|---|---|
+| `file` | string | Yes | Path to the application file (JAR, Python, or R script). Can be local path or Cloud Object Storage path (cos://bucket/path) |
 | `className` | string | No | Main class for Java/Scala applications |
 | `args` | array | No | Command-line arguments for the application |
 | `name` | string | No | Application name (displayed in UI and logs) |
-| `driverMemory` | string | No | Driver memory (e.g., "4G", "512M") |
+| `driverMemory` | string | No | Driver memory (for example, "4G", "512 M") |
 | `driverCores` | integer | No | Number of driver cores |
-| `executorMemory` | string | No | Executor memory (e.g., "4G", "512M") |
+| `executorMemory` | string | No | Executor memory (for example, "4G", "512 M") |
 | `executorCores` | integer | No | Number of executor cores |
 | `numExecutors` | integer | No | Number of executors |
 | `conf` | object | No | Spark configuration properties (key-value pairs) |
 
 #### Submit Livy batch job
 
-**watsonx.data - Submit Livy Batch:**
+watsonx.data - Submit Livy batch:
 
 ```bash
 curl -X POST \
@@ -867,7 +866,7 @@ curl -X POST \
   }'
 ```
 
-**Response (202 Accepted):**
+Response (202 Accepted):
 ```json
 {
     "id": 0,
@@ -881,7 +880,7 @@ curl -X POST \
 }
 ```
 
-**IBM Analytics Engine - Submit Livy Batch (for comparison):**
+IBM Analytics Engine - Submit Livy batch (for comparison):
 
 ```bash
 curl -X POST \
@@ -896,7 +895,7 @@ curl -X POST \
 
 #### Get Livy batch status
 
-**watsonx.data - Get Batch Status:**
+watsonx.data - Get batch status:
 
 ```bash
 curl -X GET \
@@ -905,7 +904,7 @@ curl -X GET \
   -H "AuthInstanceId: ${WXD_INSTANCE_CRN}"
 ```
 
-**Response (200 OK):**
+Response (200 OK):
 ```json
 {
     "id": 0,
@@ -921,16 +920,16 @@ curl -X GET \
 }
 ```
 
-**Livy Batch States:**
+Livy batch states:
 - `starting`: Batch is being initialized
 - `running`: The batch is running
 - `success`: Batch completed successfully
-- `dead`: Batch failed or was killed
+- `dead`: Batch failed or was terminated
 - `error`: Batch encountered an error
 
 #### List Livy batches
 
-**watsonx.data - List All Batches:**
+watsonx.data - List all batches:
 
 ```bash
 curl -X GET \
@@ -939,7 +938,7 @@ curl -X GET \
   -H "AuthInstanceId: ${WXD_INSTANCE_CRN}"
 ```
 
-**Response (200 OK):**
+Response (200 OK):
 ```json
 {
     "from": 0,
@@ -961,7 +960,7 @@ curl -X GET \
 
 #### Delete Livy batch
 
-**watsonx.data - Delete Batch:**
+watsonx.data - Delete batch:
 
 ```bash
 curl -X DELETE \
@@ -970,15 +969,15 @@ curl -X DELETE \
   -H "AuthInstanceId: ${WXD_INSTANCE_CRN}"
 ```
 
-**Response: 204 No Content**
+Response: 204 No Content
 
-**Note:** After deletion, subsequent GET requests will return 404 Not Found.
+Note: After deletion, subsequent GET requests will return 404 Not Found.
 
 #### Using Livy interface with library sets
 
-The Livy interface supports custom library sets for managing Python packages and dependencies. This is particularly useful for applications that require specific Python libraries.
+The Livy interface supports custom library sets for managing Python packages and dependencies. It is useful for applications that require specific Python libraries.
 
-**Create Library Set with Livy Interface:**
+Create library set with Livy interface:
 
 ```json
 {
@@ -987,7 +986,7 @@ The Livy interface supports custom library sets for managing Python packages and
 }
 ```
 
-**Use Library Set in Livy Application:**
+Use library set in the Livy application:
 
 ```json
 {
@@ -1002,14 +1001,14 @@ The Livy interface supports custom library sets for managing Python packages and
 }
 ```
 
-**Library Set Configuration Options:**
+Library set configuration options:
 
-- **pip packages**: Install Python packages by using pip
+- pip packages: Install Python packages by using pip
   ```json
   "libraries": {"pip": {"python": {"packages": ["numpy", "pandas", "scikit-learn"]}}}
   ```
 
-- **conda packages**: Install Python packages by using conda
+- conda packages: Install Python packages by using conda
   ```json
   "libraries": {"conda": {"python": {"packages": ["numpy", "scipy"]}}}
   ```
@@ -1017,17 +1016,17 @@ The Livy interface supports custom library sets for managing Python packages and
 #### Livy vs standard API comparison
 
 | Feature | Livy Interface | Standard watsonx.data API |
-|---------|---------------|---------------------------|
-| **Payload Structure** | Flat, Livy-style | Nested `application_details` |
-| **Resource Specification** | `driverMemory`, `executorMemory` | `conf` object with Spark properties |
-| **Endpoint Pattern** | `/livy/batches` | `/applications` |
-| **Response Format** | Livy-compatible (ID, state, appId) | watsonx.data format (ID, state, spark_application_id) |
-| **Use Case** | Legacy compatibility, IBM Analytics Engine migration | Full control, native watsonx.data features |
-| **Library Sets** | Supported via `conf` | Supported via `conf` |
-| **Spark Version** | Inherited from engine | Can be specified explicitly |
-| **Batch ID** | Sequential integer (0, 1, 2...) | UUID string |
+|---|---|---|
+| Payload Structure | Flat, Livy-style | Nested `application_details` |
+| Resource Specification | `driverMemory`, `executorMemory` | `conf` object with Spark properties |
+| Endpoint Pattern | `/livy/batches` | `/applications` |
+| Response Format | Livy-compatible (ID, state, appId) | watsonx.data format (ID, state, spark_application_id) |
+| Use Case | Legacy compatibility, IBM Analytics Engine migration | Full control, native watsonx.data features |
+| Library Sets | Supported by using `conf` | Supported by using `conf` |
+| Spark Version | Inherited from engine |  Specify explicitly |
+| Batch ID | Sequential integer (0, 1, 2...) | UUID string |
 
-**Example Comparison:**
+Example comparison:
 
 *Livy Interface:*
 ```json
@@ -1058,7 +1057,7 @@ The Livy interface supports custom library sets for managing Python packages and
 
 #### Migration from IBM Analytics Engine Livy to watsonx.data Livy
 
-**Step 1: Update Endpoint URLs**
+Step 1: Update endpoint URLs
 
 Replace IBM Analytics Engine endpoint with watsonx.data endpoint:
 
@@ -1070,9 +1069,9 @@ OLD_URL="https://api.us-south.ae.cloud.ibm.com/v3/analytics_engines/${INSTANCE_I
 NEW_URL="https://us-south.lakehouse.cloud.ibm.com/lakehouse/api/v3/spark_engines/${ENGINE_ID}/livy/batches"
 ```
 
-**Step 2: Add AuthInstanceId Header**
+Step 2: Add AuthInstanceId header
 
-watsonx.data requires an additional authentication header:
+watsonx.data requires an extra authentication header:
 
 ```bash
 # IBM Analytics Engine (old)
@@ -1085,12 +1084,12 @@ curl -X POST "${NEW_URL}" \
   -H "AuthInstanceId: ${INSTANCE_CRN}"
 ```
 
-**Step 3: Update Resource Identifiers**
+Step 3: Update resource identifiers
 
 - Replace `instance_id` with `engine_id`
 - Obtain the watsonx.data instance CRN for the `AuthInstanceId` header
 
-**Step 4: Test Payload Compatibility**
+Step 4: Test payload compatibility
 
 Most Livy payloads work without changes, but test thoroughly:
 
@@ -1108,23 +1107,23 @@ curl -X POST "${NEW_URL}" \
 
 #### Livy interface best practices
 
-1. **Use for IBM Analytics Engine Migration**: The Livy interface is ideal for migrating existing IBM Analytics Engine Livy-based applications with minimal changes
+1. Use for IBM Analytics Engine migration: The Livy interface is ideal for migrating existing IBM Analytics Engine Livy-based applications with minimal changes
 
-2. **Validate Required Fields**: Always include the `file` parameter, which is mandatory for all Livy submissions
+2. Validate the required fields: Always include the `file` parameter, which is mandatory for all Livy submissions
 
-3. **Handle Batch IDs**: watsonx.data uses sequential integer IDs (0, 1, 2...) for Livy batches, similar to Apache Livy
+3. Handle batch IDs: watsonx.data uses sequential integer IDs (0, 1, 2...) for Livy batches, similar to Apache Livy
 
-4. **Monitor Batch States**: Poll the batch status endpoint to track application progress and handle failures
+4. Monitor batch states: Poll the batch status endpoint to track application progress and handle failures
 
-5. **Clean Up completed Batches**: Delete completed batches to keep the batch list manageable
+5. Clean up completed batches: Delete completed batches to keep the batch list manageable
 
-6. **Use Library Sets**: Use library sets for managing custom Python packages across multiple applications
+6. Use library sets: Use library sets for managing custom Python packages across multiple applications
 
-7. **Consider the Standard API**: For new applications, consider by using the standard watsonx.data API for access to advanced features
+7. Consider the standard API: For new applications, consider by using the standard watsonx.data API for access to advanced features
 
 #### Common Livy interface errors
 
-**Missing Required File Parameter:**
+Missing required file parameter:
 ```json
 {
     "className": "org.apache.spark.examples.SparkPi",
@@ -1138,7 +1137,7 @@ curl -X POST "${NEW_URL}" \
 }
 ```
 
-**Invalid File Path:**
+Invalid file path:
 ```json
 {
     "file": "/opt/ibm/spark/examples/src/main/python/nofile.py",
@@ -1148,7 +1147,7 @@ curl -X POST "${NEW_URL}" \
 *Batch State: `dead`*
 *Error: Application file not found*
 
-**Missing AuthInstanceId Header:**
+Missing AuthInstanceId header:
 ```bash
 curl -X POST "${URL}" \
   -H "Authorization: Bearer ${TOKEN}"
@@ -1161,11 +1160,11 @@ curl -X POST "${URL}" \
 }
 ```
 
-**Documentation:**
+Documentation:
 - [watsonx.data Spark Application Submission](https://cloud.ibm.com/apidocs/watsonxdata#create-spark-engine-application)
 - [IBM Analytics Engine Livy API Reference](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-livy-api)
 
-> **Migration Note**: The Livy interface in watsonx.data provides backward compatibility with IBM Analytics Engine and Apache Livy, making it easier to migrate existing workflows. However, for new applications or to use advanced watsonx.data features, consider by using the standard watsonx.data API format that is described in section 3.1.
+> Migration note: The Livy interface in watsonx.data provides compatibility with an earlier version with IBM Analytics Engine and Apache Livy, making it easier to migrate existing workflows. However, for new applications or to use advanced watsonx.data features, consider by using the standard watsonx.data API format that is described in section 3.1.
 
 
 ## Storage and catalog management
@@ -1176,7 +1175,7 @@ watsonx.data provides integrated storage and catalog management, simplifying dat
 
 watsonx.data uses integrated storage with automatic configuration through the engine setup.
 
-**watsonx.data Storage Configuration:**
+watsonx.data storage configuration:
 
 watsonx.data uses integrated storage with automatic configuration:
 
@@ -1196,24 +1195,24 @@ watsonx.data uses integrated storage with automatic configuration:
 }
 ```
 
-**Access in Spark:**
+Access in Spark:
 
 ```python
 # Python example - uses integrated catalog
 spark.sql("SELECT * FROM iceberg_data.schema.table")
 ```
 
-**Documentation:**
+Documentation:
 - [watsonx.data Storage Overview](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-storage_overview)
 - [watsonx.data Storage Configuration](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_bucket)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine requires manual COS configuration during instance creation. See [IBM Analytics Engine Storage Configuration](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-provisioning-serverless&q=cos&tags=AnalyticsEngine&offset=10#rest-api-provisioning) for comparison.
+> IBM Analytics Engine comparison: IBM Analytics Engine requires manual Cloud Object Storage configuration during instance creation. See [IBM Analytics Engine Storage Configuration](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-provisioning-serverless&q=cos&tags=AnalyticsEngine&offset=10#rest-api-provisioning) for comparison.
 
 ### Catalog management (optional)
 
-watsonx.data provides integrated catalog management with support for multiple catalog types (Iceberg, Hive, etc.).watsonx.data provides integrated catalog management:
+watsonx.data provides integrated catalog management with support for multiple catalog types (Iceberg, Hive, and so on).watsonx.data provides integrated catalog management:
 
-**Associate Catalog with Engine:**
+Associate catalog with engine:
 
 ```bash
 # Done during engine creation or update
@@ -1222,17 +1221,17 @@ watsonx.data provides integrated catalog management with support for multiple ca
 }
 ```
 
-**Documentation:**
+Documentation:
 - [watsonx.data Catalog Management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_bucket)
 - [watsonx.data Catalog API](https://cloud.ibm.com/apidocs/watsonxdata#list-catalogs)
 
-> **IBM Analytics Engine Comparison:** IBM Analytics Engine requires an external Hive metastore configuration. See [IBM Analytics Engine Metastore Configuration](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-working-with-hive) for comparison.
+> IBM Analytics Engine comparison: IBM Analytics Engine requires an external Hive metastore configuration. See [IBM Analytics Engine Metastore Configuration](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-working-with-hive) for comparison.
 
 ### Spark history server
 
 The Spark History Server provides access to logs and metrics for completed Spark applications.
 
-**Start History Server:**
+Start the history server:
 
 ```bash
 # Start history server
@@ -1251,7 +1250,7 @@ Response:
 }
 ```
 
-**Stop the history server:**
+Stop the history server:
 
 ```bash
 curl -X DELETE \
@@ -1263,16 +1262,16 @@ curl -X DELETE \
 
 Response: 204 No Content
 
-**Documentation:**
+Documentation:
 - [watsonx.data History Server API](https://cloud.ibm.com/apidocs/watsonxdata#start-spark-engine-history-server)
 
-> **IBM Analytics Engine Comparison:** See [IBM Analytics Engine History Server](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-history-serverless) for comparison.
+> IBM Analytics Engine comparison: See [IBM Analytics Engine History Server](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-spark-history-serverless) for comparison.
 
 ---
 
 ## API comparison summary
 
-This comprehensive section maps all IBM Analytics Engine APIs to their watsonx.data equivalents, which are organized by functions. Use this as a quick reference guide for migration planning.
+The following section maps IBM Analytics Engine APIs to their watsonx.data equivalents, which are organized by function, and serves as a quick reference for migration planning.
 
 ### API endpoint mapping
 
@@ -1281,7 +1280,7 @@ This comprehensive section maps all IBM Analytics Engine APIs to their watsonx.d
 Core APIs for creating, managing, and configuring Spark engines:
 
 | IBM Analytics Engine Endpoint | watsonx.data Equivalent | Status | Category |
-|--------------|------------------------|--------|----------|
+|---|---|---|---|
 | `POST /v3/analytics_engines` | `POST /lakehouse/api/v3/spark_engines` | Replaced | Create Engine |
 | `GET /v3/analytics_engines/{instance_id}` | `GET /lakehouse/api/v3/spark_engines/{id}` | Replaced | Get Engine |
 | `GET /v3/analytics_engines` | `GET /lakehouse/api/v3/spark_engines` | Replaced | List Engines |
@@ -1293,7 +1292,7 @@ Core APIs for creating, managing, and configuring Spark engines:
 New watsonx.data capabilities for engine lifecycle management:
 
 | IBM Analytics Engine Endpoint | watsonx.data Equivalent | Status | Category |
-|--------------|------------------------|--------|----------|
+|---|---|---|---|
 | N/A | `POST /lakehouse/api/v3/spark_engines/{id}/pause` | New Feature | Pause Engine |
 | N/A | `POST /lakehouse/api/v3/spark_engines/{id}/resume` | New Feature | Resume Engine |
 | N/A | `POST /lakehouse/api/v3/spark_engines/{id}/scale` | New Feature | Scale Engine |
@@ -1303,7 +1302,7 @@ New watsonx.data capabilities for engine lifecycle management:
 APIs for submitting and managing Spark applications:
 
 | IBM Analytics Engine Endpoint | watsonx.data Equivalent | Status | Category |
-|--------------|------------------------|--------|----------|
+|---|---|---|---|
 | `POST /v3/analytics_engines/{id}/spark_applications` | `POST /lakehouse/api/v3/spark_engines/{id}/applications` | Replaced | Submit Application |
 | `GET /v3/analytics_engines/{id}/spark_applications` | `GET /lakehouse/api/v3/spark_engines/{id}/applications` | Replaced | List Applications |
 | `GET /v3/analytics_engines/{id}/spark_applications/{app_id}` | `GET /lakehouse/api/v3/spark_engines/{id}/applications/{app_id}` | Replaced | Get an Application |
@@ -1314,25 +1313,25 @@ APIs for submitting and managing Spark applications:
 APIs for storage configuration and Spark History Server management:
 
 | IBM Analytics Engine Endpoint | watsonx.data Equivalent | Status | Category |
-|--------------|------------------------|--------|----------|
+|---|---|---|---|
 | `POST /v3/analytics_engines/{id}/history_server` | `POST /lakehouse/api/v3/spark_engines/{id}/history_server` | Replaced | Start History Server |
 | `DELETE /v3/analytics_engines/{id}/history_server` | `DELETE /lakehouse/api/v3/spark_engines/{id}/history_server` | Replaced | Stop History Server |
 
 
-**Key Observations:**
+Key observations:
 
-- **Base Path Change**: IBM Analytics Engine uses `/v3/analytics_engines` while watsonx.data uses `/lakehouse/api/v3/spark_engines`
-- **Terminology**: IBM Analytics Engine "instances" are now watsonx.data "engines"
-- **New Features**: watsonx.data adds pause/resume/scale capabilities not available in IBM Analytics Engine
-- **Interactive Sessions**: Kernel Gateway APIs are not supported; use watsonx.ai Notebooks or VSCode extension instead
-- **Template System**: Replaced with direct configuration in watsonx.data
-- **Project Management**: Not available; use engine tags for organization
+- Base path change: IBM Analytics Engine uses `/v3/analytics_engines` while watsonx.data uses `/lakehouse/api/v3/spark_engines`
+- Terminology: IBM Analytics Engine "instances" are now watsonx.data "engines"
+- New features: watsonx.data adds pause/resume/scale capabilities not available in IBM Analytics Engine
+- Interactive sessions: Kernel Gateway APIs are not supported; use watsonx.ai Notebooks or VS Code extension instead
+- Template system: Replaced with direct configuration in watsonx.data
+- Project management: Not available; use engine tags for organization
 
 ---
 
 ## IBM Analytics Engine interactive sessions reference (kernel)
 
-> **For IBM Analytics Engine customers:** This section provides reference information about IBM Analytics Engine's Kernel Gateway APIs for interactive Spark sessions. watsonx.data uses a different approach—see Spark applications API.
+> For IBM Analytics Engine customers: The following section provides reference information about IBM Analytics Engine's Kernel Gateway APIs for interactive Spark sessions. watsonx.data uses a different approach.
 
 ### IBM Analytics Engine interactive session (kernel)
 
@@ -1346,26 +1345,26 @@ IBM Analytics Engine provides Jupyter Kernel Gateway APIs for managing interacti
 
 Use the watsonx.data VS Code extension for local development with Jupyter Notebooks:
 
-1. **Install the extension:**
+1. Install the extension:
    - Open VS Code.
    - Go to the Extensions marketplace.
    - Search for "watsonx.data" or visit [VS Code marketplace - watsonx.data](https://marketplace.visualstudio.com/items?itemName=IBM.watsonx-data).
    - Click **Install**.
 
-2. **Create and run Jupyter Notebooks:**
+2. Create and run Jupyter Notebooks:
    - Create a new `.ipynb` file in VS Code.
    - Configure connection to your watsonx.data Spark engine.
    - Write Spark code in notebook cells.
-   - Run cells interacting against watsonx.data.
+   - Run the notebook cells that are interacting against watsonx.data.
 
-3. **Features:**
+3. Features:
    - Local development environment
    - Full VS Code IDE capabilities
    - Direct connection to watsonx.data Spark engines
    - IntelliSense and code completion
    - Integrated debugging
 
-**Complete IBM Analytics Engine kernel documentation:**
+Complete IBM Analytics Engine kernel documentation:
 - [IBM Analytics Engine Kernel Gateway documentation](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-kernel-gateway)
 - [IBM Analytics Engine kernel API reference](https://cloud.ibm.com/apidocs/ibm-analytics-engine-v3#list-kernel-specs)
 
@@ -1373,9 +1372,9 @@ Use the watsonx.data VS Code extension for local development with Jupyter Notebo
 
 The kernel APIs between IBM Analytics Engine and watsonx.data have significant differences in their structure and capabilities:
 
-#### Kernel creation payload structure
+#### Creating a kernel payload
 
-**IBM Analytics Engine Kernel Payload (Template-based):**
+IBM Analytics Engine kernel payload (template-based):
 ```json
 {
   "name": "python310",
@@ -1413,7 +1412,7 @@ The kernel APIs between IBM Analytics Engine and watsonx.data have significant d
 }
 ```
 
-**watsonx.data Serverless Kernel Payload (Simplified):**
+watsonx.data serverless kernel payload (simplified):
 ```json
 {
   "name": "python310",
@@ -1433,25 +1432,25 @@ The kernel APIs between IBM Analytics Engine and watsonx.data have significant d
 #### Key differences
 
 | Feature | IBM Analytics Engine | watsonx.data Serverless |
-|---------|-----|------------------------|
-| **Template ID** | Required (`template_id`) | Not required (serverless auto-scaling) |
-| **User ID** | Required (`user_id`) | Not required |
-| **Engine Type** | Explicit (`engine.type: "spark"`) | Implicit (serverless) |
-| **Resource Specification** | Hierarchical (`kernel_size`, `engine.size`, `worker_size`, `master_size`) | Direct Spark configs (`spark.driver.cores`, `spark.executor.cores`) |
-| **Worker Count** | Explicit (`num_workers`) | Auto-scaled or via `spark.executor.instances` |
-| **Environment Variables** | `engine.env_variables` | `env` (top-level) |
-| **Spark Configurations** | `engine.conf` | `conf` (top-level) |
+|---|---|---|
+| Template ID | Required (`template_id`) | Not required (serverless auto-scaling) |
+| User ID | Required (`user_id`) | Not required |
+| Engine Type | Explicit (`engine.type: "spark"`) | Implicit (serverless) |
+| Resource Specification | Hierarchical (`kernel_size`, `engine.size`, `worker_size`, `master_size`) | Direct Spark configs (`spark.driver.cores`, `spark.executor.cores`) |
+| Worker Count | Explicit (`num_workers`) | Auto-scaled or by using `spark.executor.instances` |
+| Environment Variables | `engine.env_variables` | `env` (top-level) |
+| Spark Configurations | `engine.conf` | `conf` (top-level) |
 
 #### Supported kernel types
 
-**IBM Analytics Engine Kernels:**
+IBM Analytics Engine kernels:
 - `scala` - Scala kernel with Spark
 - `python310` - Python 3.10 kernel
 - `python311` - Python 3.11 kernel
 - `r42` - R 4.2 kernel
 - `r43` - R 4.3 kernel
 
-**watsonx.data Serverless Kernels:**
+watsonx.data serverless kernels:
 - `python310` - Python 3.10 kernel (primary)
 - `python311` - Python 3.11 kernel
 - R kernels (limited support)
@@ -1459,7 +1458,7 @@ The kernel APIs between IBM Analytics Engine and watsonx.data have significant d
 
 #### API endpoints comparison
 
-**Common Endpoints (Both Platforms):**
+Common endpoints (both platforms):
 - `GET /api/kernelspecs` - List available kernel specifications
 - `POST /api/kernels` - Create a new kernel
 - `GET /api/kernels/{kernel_id}` - Get kernel details
@@ -1467,23 +1466,23 @@ The kernel APIs between IBM Analytics Engine and watsonx.data have significant d
 - `POST /api/kernels/{kernel_id}/restart` - Restart a kernel
 - `POST /api/kernels/{kernel_id}/interrupt` - Interrupt kernel execution
 
-**Key Behavioral Differences:**
-1. **Authentication:** IBM Analytics Engine uses template-based authentication with user ID; watsonx.data uses IAM token-based authentication
-2. **Resource Management:** IBM Analytics Engine requires explicit resource allocation; watsonx.data uses serverless auto-scaling
-3. **Configuration Precedence:** watsonx.data supports instance-level immutable and default configurations that can be overridden at kernel level
+Key behavioral differences:
+1. Authentication: IBM Analytics Engine uses template-based authentication with user ID; watsonx.data uses IAM token-based authentication
+2. Resource management: IBM Analytics Engine requires explicit resource allocation; watsonx.data uses serverless auto-scaling
+3. Configuration precedence: watsonx.data supports instance-level immutable and default configurations that can be overridden at kernel level
 
 #### Migration considerations
 
-When migrating from IBM Analytics Engine kernels to watsonx.data:
+When you migrate from IBM Analytics Engine kernels to watsonx.data:
 
-1. **Remove Template References:** watsonx.data doesn't use template IDs
-2. **Simplify Resource Specs:** Use direct Spark configuration properties instead of hierarchical size specifications
-3. **Update Environment Variables:** Move from `engine.env_variables` to top-level `env`
-4. **Adjust Spark Configs:** Move from `engine.conf` to top-level `conf`
-5. **Remove User ID:** Not required in watsonx.data serverless
-6. **Test Auto-scaling:** Verify that serverless auto-scaling meets your workload requirements
+1. Remove template references: watsonx.data doesn't use template IDs
+2. Simplify resource specs: Use direct Spark configuration properties instead of hierarchical size specifications
+3. Update environment variables: Move from `engine.env_variables` to top-level `env`
+4. Adjust Spark configs: Move from `engine.conf` to top-level `conf`
+5. Remove user ID: Not required in watsonx.data serverless
+6. Test auto-scaling: Verify that serverless auto-scaling meets your workload requirements
 
-**Example Migration:**
+Example migration:
 
 ```python
 # IBM Analytics Engine Kernel Creation
@@ -1510,32 +1509,32 @@ wxd_payload = {
 
 ## Deprecated and unsupported IBM Analytics Engine APIs
 
-This section lists IBM Analytics Engine APIs that are no longer available or have been replaced in watsonx.data, along with their alternatives.
+The following section lists IBM Analytics Engine APIs that are no longer available or replaced in watsonx.data, along with their alternatives.
 
 | IBM Analytics Engine endpoint | watsonx.data equivalent | Status | Category |
 |---|---|---|---|
-| `POST /v3/analytics_engines/{id}/jkg/api/kernels` | N/A - Use Applications API or Notebooks | Not available | Interactive sessions |
-| `GET /v3/analytics_engines/{id}/jkg/api/kernels` | N/A - Use Applications API | Not available | List kernels |
-| `GET /v3/analytics_engines/{id}/jkg/api/kernels/{kernel_id}` | N/A - Use Applications API | Not available | Get kernel |
-| `DELETE /v3/analytics_engines/{id}/jkg/api/kernels/{kernel_id}` | N/A - Use Applications API | Not available | Delete kernel |
+| `POST /v3/analytics_engines/{id}/jkg/api/kernels` | Use Applications API or Notebooks | Not available | Interactive sessions |
+| `GET /v3/analytics_engines/{id}/jkg/api/kernels` |  Use Applications API | Not available | List kernels |
+| `GET /v3/analytics_engines/{id}/jkg/api/kernels/{kernel_id}` |  Use Applications API | Not available | Get kernel |
+| `DELETE /v3/analytics_engines/{id}/jkg/api/kernels/{kernel_id}` |  Use Applications API | Not available | Delete kernel |
 | `GET /v3/analytics_engines/{id}/spark/templates` | Use direct configuration in engine | Deprecated | Template config |
 | `GET /v3/analytics_engines/project/{project_id}` | List engines and filter by tags | Not available | Project management |
 
 ### Kernel Gateway APIs (no direct equivalent)
 
-**Important:** IBM Analytics Engine's Jupyter Kernel Gateway APIs for interactive sessions are **not available** in watsonx.data. The Kernel Gateway API endpoints cannot be used with watsonx.data Spark engines.
+Important: IBM Analytics Engine's Jupyter Kernel Gateway APIs for interactive sessions are not available in watsonx.data. The Kernel Gateway API endpoints cannot be used with watsonx.data Spark engines.
 
 | IBM Analytics Engine API | Status | watsonx.data Alternative |
-|---------|--------|--------------------------|
+|---|---|---|
 | `POST /v3/analytics_engines/{id}/jkg/api/kernels` | Not Available | Use Spark Applications API (Section 3.1.1) |
-| `GET /v3/analytics_engines/{id}/jkg/api/kernels` | Not Available | List applications via Applications API |
+| `GET /v3/analytics_engines/{id}/jkg/api/kernels` | Not Available | List applications by using Applications API |
 | `GET /v3/analytics_engines/{id}/jkg/api/kernels/{kernel_id}` | Not Available | Get application details |
 | `DELETE /v3/analytics_engines/{id}/jkg/api/kernels/{kernel_id}` | Not Available | Delete application |
 | `POST /v3/analytics_engines/{id}/jkg/api/kernels/{kernel_id}/interrupt` | Not Available | Stop application |
 | `POST /v3/analytics_engines/{id}/jkg/api/kernels/{kernel_id}/restart` | Not Available | Submit new application |
-| `GET /v3/analytics_engines/{id}/jkg/api/kernelspecs` | Not Available | N/A - Use Spark Applications |
+| `GET /v3/analytics_engines/{id}/jkg/api/kernelspecs` | Not Available | Use Spark Applications |
 
-**Migration Path for Interactive Development:**
+Migration path for interactive development:
 
 Since Kernel Gateway APIs are not supported in watsonx.data, use these alternatives for interactive Spark development:
 
@@ -1544,11 +1543,11 @@ Since Kernel Gateway APIs are not supported in watsonx.data, use these alternati
 IBM Analytics Engine's project-specific instance APIs are not available in watsonx.data.
 
 | IBM Analytics Engine API | Status | watsonx.data Alternative |
-|---------|--------|--------------------------|
-| `GET /v3/analytics_engines/project/{project_id}` | Not Available | List all engines and filter by tags/metadata |
+|---|---|---|
+| `GET /v3/analytics_engines/project/{project_id}` | Not Available | List all engines and filter by tags or metadata |
 | Project-based instance grouping | Not Available | Use engine tags for organization |
 
-**Migration Path:**
+Migration path:
 - Use engine tags to organize engines by project or team
 - Filter engines are programmatically based on tags or naming conventions
 
@@ -1557,12 +1556,12 @@ IBM Analytics Engine's project-specific instance APIs are not available in watso
 HDFS file system operations are not supported in watsonx.data.
 
 | IBM Analytics Engine Feature | Status | watsonx.data Alternative |
-|-------------|--------|--------------------------|
+|---|---|---|
 | HDFS path references (`hdfs://`) | Deprecated | Use S3-compatible paths (`s3://` or `s3a://`) |
 | HDFS configuration properties | Deprecated | Use S3 configuration properties |
 | Direct HDFS operations | Deprecated | Use object storage operations |
 
-**Migration Path:**
+Migration path:
 ```bash
 # IBM Analytics Engine HDFS Approach (Deprecated)
 hdfs://namenode:8020/user/data/file.parquet
@@ -1571,13 +1570,11 @@ hdfs://namenode:8020/user/data/file.parquet
 s3://bucket-name/user/data/file.parquet
 ```
 
-## Additional resources
-
 ### Documentation links
 
-- **IBM Cloud IAM:** https://cloud.ibm.com/docs/account?topic=account-iamoverview
-- **IBM Analytics Engine Documentation:** https://cloud.ibm.com/docs/AnalyticsEngine
-- **IBM Analytics Engine API Reference:** https://cloud.ibm.com/apidocs/ibm-analytics-engine-v3
-- **watsonx.data Documentation:** https://www.ibm.com/docs/en/watsonxdata/saas?topic=overview
-- **watsonx.data API Reference:** https://cloud.ibm.com/apidocs/watsonxdata
-- **Spark Configuration:** https://spark.apache.org/docs/latest/configuration.html
+- IBM Cloud IAM: https://cloud.ibm.com/docs/account?topic=account-iamoverview
+- IBM Analytics Engine documentation: https://cloud.ibm.com/docs/AnalyticsEngine
+- IBM Analytics Engine API reference: https://cloud.ibm.com/apidocs/ibm-analytics-engine-v3
+- watsonx.data documentation: https://www.ibm.com/docs/en/watsonxdata/saas?topic=overview
+- watsonx.data API reference: https://cloud.ibm.com/apidocs/watsonxdata
+- Spark configuration: https://spark.apache.org/docs/latest/configuration.html

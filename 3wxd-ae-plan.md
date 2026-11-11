@@ -16,7 +16,7 @@ A successful migration depends on the following factors:
 
 ### Inventory your current environment
 
-Before beginning migration, create a complete inventory of your IBM Analytics Engine environment:
+Before you begin the migration activity, create a complete inventory of your IBM Analytics Engine environment:
 
 #### 1. Instance inventory
 
@@ -29,7 +29,7 @@ Document all IBM Analytics Engine instances:
 
 #### 2. Application inventory
 
-Create a comprehensive catalog documenting all Spark applications:
+Create a comprehensive inventory of your Spark applications and workloads:
 - Application names and purposes
 - Programming languages used (Python, Scala, and Java)
 - Spark versions in use
@@ -86,7 +86,7 @@ Classify workloads by complexity and migration priority:
 
 - [ ] **Complete instance inventory**
   - List all IBM Analytics Engine instances with configurations
-  - Document instance usage patterns
+  - Document how each Spark instance is used across your environment.
   - Identify instance owners and stakeholders
 
 - [ ] **Complete application inventory**
@@ -217,14 +217,14 @@ Some configurations require updates:
 
 #### Fully supported features
 
-| Feature | IBM Analytics Engine | watsonx.data | Status |
-|---|---|---|---|
-| Batch processing | Yes | Yes | Full parity |
-| Streaming | Yes | Yes | Full parity |
-| SQL queries | Yes | Yes | Full parity |
-| Machine learning | Yes | Yes | Full parity |
-| Graph processing | Yes | Yes | Full parity |
-| Python, Scala, Java, and R | Yes | Yes | Full parity |
+| Feature | Status |
+|---|---|
+| Batch processing |  Full parity |
+| Streaming |  Full parity |
+| SQL queries |  Full parity |
+| Machine learning |  Full parity |
+| Graph processing |  Full parity |
+| Python, Scala, Java, and R |  Full parity |
 {: caption="Fully supported features" caption-side="bottom"}
 
 #### Enhanced features in watsonx.data
@@ -270,10 +270,10 @@ Some configurations require updates:
 
 ### Version support matrix
 
-| Spark version | Release date | IBM Analytics Engine support | watsonx.data support | End of support | Recommendation |
+| Spark version | Recommendation |
 |---|---|---|---|---|---|
-| 3.5.x | September 2023 | Yes | Yes | TBD | Recommended for stability |
-| 4.0.x | 2024 | Yes | Yes | TBD | Current recommended version |
+| 3.5.x |  Recommended for production workloads requiring ecosystem maturity and compatibility with existing Spark applications. |
+| 4.0.x | Recommended for new deployments to take advantage of the latest Spark capabilities, performance improvements, and future roadmap investments. |
 {: caption="Version support matrix" caption-side="bottom"}
 
 ### Version selection guidelines
