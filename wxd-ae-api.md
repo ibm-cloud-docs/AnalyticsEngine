@@ -1222,7 +1222,7 @@ Associate catalog with engine:
 ```
 
 Documentation:
-- [watsonx.data Catalog Management](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-reg_bucket)
+- [watsonx.data Catalog Management](https://www.ibm.com/docs/en/watsonxdata/saas?topic=storages-adding-storage)
 - [watsonx.data Catalog API](https://cloud.ibm.com/apidocs/watsonxdata#list-catalogs)
 
 > IBM Analytics Engine comparison: IBM Analytics Engine requires an external Hive metastore configuration. See [IBM Analytics Engine Metastore Configuration](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-working-with-hive) for comparison.

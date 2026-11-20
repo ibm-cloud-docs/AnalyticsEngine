@@ -2,7 +2,7 @@
 
 copyright:
   years: 2026
-lastupdated: "2026-11-09"
+lastupdated: "2026-11-20"
 
 subcollection: AnalyticsEngine
 
@@ -33,7 +33,7 @@ subcollection: AnalyticsEngine
 | ---------------- | ----------------- | ------------------------------------------------------------ |
 | Deprecation announcement | March 2026  | Announcement of the {{site.data.keyword.iae_full_notm}} deprecation. Existing instances will continue to run. |
 | End of marketing | 8 May 2026 | No new instances of {{site.data.keyword.iae_full_notm}} can be created or purchased. Existing instances will continue to run. |
-| End of support   | 8 April 2027 | You can continue to use any existing instances of {{site.data.keyword.iae_full_notm}}, but support is no longer available.  |
+| End of support   | 8 April 2027 | You cannot continue to use any existing instances of {{site.data.keyword.iae_full_notm}}, and support is no longer available.  |
 | End of life | 8 April 2027   | Running instances of {{site.data.keyword.iae_full_notm}} are permanently disabled and deprovisioned. |
 {: caption="Deprecation timeline" caption-side="bottom"}
 
